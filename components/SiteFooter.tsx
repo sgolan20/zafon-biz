@@ -10,14 +10,16 @@ export function SiteFooter() {
             <Logo full />
           </Link>
           <p className="text-[15px] leading-relaxed">
-            אינדקס חינמי של עסקים ובעלי מקצוע מקומיים. היום: הגליל העליון, הגולן ויישובי קו
-            העימות.
+            הבית של העסקים העצמאיים בצפון: הגליל, הגולן וקו העימות. חינם לעסקים, בלי עמלות, וכל
+            שקל נשאר בצפון.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-14">
           <FooterCol title="האתר">
-            <FooterLink href="/#regions">כל האזורים</FooterLink>
+            <FooterLink href="/#areas">האזורים בצפון</FooterLink>
+            <FooterLink href="/#delivery">הצפון מגיע אליכם</FooterLink>
+            <FooterLink href="/stories/">הכירו את העסק</FooterLink>
             <FooterLink href="/#businesses">כל העסקים</FooterLink>
             <FooterLink href="/about/">אודות המיזם</FooterLink>
             <FooterLink href="/support/">תמיכה במיזם</FooterLink>

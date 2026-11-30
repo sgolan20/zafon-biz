@@ -2,14 +2,15 @@
 import "server-only";
 import { getDb, getEnv } from "./db";
 
-export type ImageKind = "cover" | "logo";
+export type ImageKind = "cover" | "logo" | "owner";
 
-export const IMAGE_KINDS: ImageKind[] = ["cover", "logo"];
+export const IMAGE_KINDS: ImageKind[] = ["cover", "logo", "owner"];
 export const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 
-const COLUMN: Record<ImageKind, "cover_key" | "logo_key"> = {
+const COLUMN: Record<ImageKind, "cover_key" | "logo_key" | "owner_key"> = {
   cover: "cover_key",
   logo: "logo_key",
+  owner: "owner_key",
 };
 
 /**

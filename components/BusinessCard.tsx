@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MapPin, Phone, MessageCircle, Star } from "lucide-react";
 import type { BusinessSummary } from "@/lib/types";
 import { telLink, whatsappLink } from "@/lib/utils";
+import { SoulBadges } from "./SoulBadges";
 
 interface BusinessCardProps {
   business: BusinessSummary;
@@ -141,6 +142,12 @@ export function BusinessCard({ business, isFavorite, onToggleFavorite }: Busines
           </span>
         </div>
 
+        <SoulBadges
+          reopened={business.reopened}
+          shipsNationwide={business.shipsNationwide}
+          isFounding={false}
+        />
+
         <p className="flex-1 text-[15px] leading-relaxed text-[#3e4a43] line-clamp-2">
           {business.shortDescription || business.description}
         </p>
@@ -148,6 +155,8 @@ export function BusinessCard({ business, isFavorite, onToggleFavorite }: Busines
         <div className="relative z-10 flex gap-2 pt-1">
           <a
             href={telLink(business.phone)}
+            data-track="phone"
+            data-biz={business.id}
             className="flex flex-1 items-center justify-center gap-2 min-h-11 rounded-xl bg-primary text-[15px] font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
           >
             <Phone className="h-4 w-4" />
@@ -155,6 +164,8 @@ export function BusinessCard({ business, isFavorite, onToggleFavorite }: Busines
           </a>
           <a
             href={whatsappLink(waNumber, waMessage)}
+            data-track="whatsapp"
+            data-biz={business.id}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-1 items-center justify-center gap-2 min-h-11 rounded-xl border border-[#cfe6d6] bg-[#eef7f1] text-[15px] font-bold text-[#17603a] hover:bg-[#e2f1e8] transition-colors"

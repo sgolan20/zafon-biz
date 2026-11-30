@@ -118,7 +118,15 @@ export function AdminPanel({
             {adminEmail}
           </p>
         </div>
-        <LogoutButton />
+        <div className="flex items-center gap-2">
+          <Link
+            href="/admin/stories/"
+            className="inline-flex items-center min-h-11 rounded-xl bg-accent px-4 text-sm font-bold text-accent-foreground"
+          >
+            הכירו את העסק: כתבות
+          </Link>
+          <LogoutButton />
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-6">

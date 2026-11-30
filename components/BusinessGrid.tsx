@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Fuse from "fuse.js";
-import { Search, X, Filter, Loader2, LayoutGrid, Star } from "lucide-react";
+import { Search, X, Filter, Loader2, LayoutGrid, Star, Truck } from "lucide-react";
 import { DynamicIcon, type IconName } from "lucide-react/dynamic";
 import type { BusinessSummary, Category, Town } from "@/lib/types";
 import { BusinessCard } from "./BusinessCard";
@@ -42,6 +42,7 @@ export function BusinessGrid({
   const [showFilters, setShowFilters] = useState(false);
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [shipsOnly, setShipsOnly] = useState(false);
 
   const {
     isFavorite,
@@ -93,10 +94,12 @@ export function BusinessGrid({
     const q = searchParams.get("q");
     const town = searchParams.get("town");
     const cat = searchParams.get("cat");
+    const ship = searchParams.get("ship");
     /* eslint-disable react-hooks/set-state-in-effect -- syncing filters from the URL */
     if (q) setQuery(q);
     if (town) setSelectedTown(town);
     if (cat) setSelectedCategory(cat);
+    if (ship) setShipsOnly(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [searchParams]);
 
@@ -130,10 +133,14 @@ export function BusinessGrid({
       result = result.filter((b) => isFavorite(b.id));
     }
 
-    return result;
-  }, [allBusinesses, fuse, query, selectedCategory, selectedTown, favoritesOnly, isFavorite]);
+    if (shipsOnly) {
+      result = result.filter((b) => b.shipsNationwide);
+    }
 
-  const hasFilters = Boolean(query || selectedCategory || selectedTown || favoritesOnly);
+    return result;
+  }, [allBusinesses, fuse, query, selectedCategory, selectedTown, favoritesOnly, shipsOnly, isFavorite]);
+
+  const hasFilters = Boolean(query || selectedCategory || selectedTown || favoritesOnly || shipsOnly);
 
   // Infinite scroll — when the sentinel hits the viewport, reveal another
   // PAGE_STEP cards. Disabled while a filter is active (filtered results
@@ -194,6 +201,7 @@ export function BusinessGrid({
     setSelectedCategory("");
     setSelectedTown("");
     setFavoritesOnly(false);
+    setShipsOnly(false);
   }
 
   const visible = hasFilters ? filtered : filtered.slice(0, visibleCount);
@@ -245,6 +253,19 @@ export function BusinessGrid({
         >
           <LayoutGrid className="h-4 w-4" />
           כל התחומים
+        </button>
+        <button
+          type="button"
+          onClick={() => setShipsOnly((v) => !v)}
+          aria-pressed={shipsOnly}
+          className={`inline-flex items-center gap-2 min-h-11 rounded-full px-4 text-[15px] font-bold transition border ${
+            shipsOnly
+              ? "bg-primary text-primary-foreground border-primary"
+              : "bg-white text-[#17603a] border-[#cfe6d6] hover:border-primary"
+          }`}
+        >
+          <Truck className="h-4 w-4" />
+          משלוח לכל הארץ
         </button>
         {favoritesHydrated && favoritesCount > 0 && (
           <button

@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { ImagePlus, Loader2, RefreshCw, Trash2 } from "lucide-react";
 
 type Slot = {
-  kind: "cover" | "logo";
+  kind: "cover" | "logo" | "owner";
   title: string;
   hint: string;
   maxW: number;
@@ -36,6 +36,13 @@ const SLOTS: Slot[] = [
     hint: "הלוגו של העסק. מומלץ ריבועי, על רקע לבן או שקוף.",
     maxW: 512,
     maxH: 512,
+  },
+  {
+    kind: "owner",
+    title: "תמונה שלכם",
+    hint: "אתם, בעלי העסק, בעבודה. תופיע ליד הסיפור שלכם.",
+    maxW: 1000,
+    maxH: 1000,
   },
 ];
 
@@ -68,19 +75,22 @@ export function BusinessImagesEditor({
   businessId,
   coverUrl,
   logoUrl,
+  ownerUrl,
 }: {
   businessId: string;
   coverUrl?: string;
   logoUrl?: string;
+  ownerUrl?: string;
 }) {
+  const initial = { cover: coverUrl, logo: logoUrl, owner: ownerUrl };
   return (
-    <div className="grid gap-4 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
       {SLOTS.map((slot) => (
         <ImageSlot
           key={slot.kind}
           slot={slot}
           businessId={businessId}
-          initialUrl={slot.kind === "cover" ? coverUrl : logoUrl}
+          initialUrl={initial[slot.kind]}
         />
       ))}
     </div>
@@ -166,7 +176,7 @@ function ImageSlot({
           <img
             src={url}
             alt=""
-            className={`absolute inset-0 h-full w-full ${isCover ? "object-cover" : "object-contain p-3"}`}
+            className={`absolute inset-0 h-full w-full ${slot.kind === "logo" ? "object-contain p-3" : "object-cover"}`}
           />
         ) : (
           <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground">

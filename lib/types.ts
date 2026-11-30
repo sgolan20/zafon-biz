@@ -46,6 +46,15 @@ export interface Business {
   coverUrl?: string;
   /** Business logo (R2, via /media/...). */
   logoUrl?: string;
+  /** Photo of the owner(s), shown with the story. */
+  ownerPhotoUrl?: string;
+
+  /** The soul: delivers to all of Israel, reopened after the war, own story. */
+  shipsNationwide: boolean;
+  reopened: boolean;
+  story?: string;
+  /** Joined before the rebrand to meko.biz ("עסק מייסד"). */
+  isFounding: boolean;
 
   createdAt: string;
   updatedAt?: string;
@@ -76,6 +85,9 @@ export interface BusinessSummary {
   tags?: string[];
   coverUrl?: string;
   logoUrl?: string;
+  shipsNationwide: boolean;
+  reopened: boolean;
+  isFounding: boolean;
 }
 
 export interface Category {

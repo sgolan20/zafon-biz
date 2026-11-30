@@ -78,6 +78,9 @@ export function parseBusinessFields(
       openingHours: opt(d.openingHours),
       facebook: url(d.facebook),
       instagram: url(d.instagram),
+      shipsNationwide: Boolean(d.shipsNationwide),
+      reopened: Boolean(d.reopened),
+      story: opt(d.story),
     },
   };
 }

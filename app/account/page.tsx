@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ExternalLink, ImageIcon, Pencil, Plus, ShieldCheck } from "lucide-react";
+import { ExternalLink, ImageIcon, MessageCircle, Pencil, Phone, Plus, ShieldCheck } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
-import { getBusinessesByOwner } from "@/lib/db";
+import { getBusinessesByOwner, getContactClicks, israelDay } from "@/lib/db";
 import type { BusinessStatus } from "@/lib/types";
 import { ChangePasswordForm, LogoutButton } from "@/components/auth/AuthForms";
 
@@ -24,6 +24,8 @@ export default async function AccountPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login/?next=/account/");
   const businesses = await getBusinessesByOwner(user.id);
+  const monthStart = `${israelDay().slice(0, 7)}-01`;
+  const { byBusiness: clicks } = await getContactClicks(monthStart);
 
   return (
     <>
@@ -94,6 +96,19 @@ export default async function AccountPage() {
                     >
                       {STATUS[b.status].label}
                     </span>
+                    {b.status === "approved" && (
+                      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+                        <span className="font-semibold text-foreground">החודש:</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          {clicks[b.id]?.whatsapp ?? 0} פניות בוואטסאפ
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Phone className="h-3.5 w-3.5" />
+                          {clicks[b.id]?.phone ?? 0} שיחות
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 

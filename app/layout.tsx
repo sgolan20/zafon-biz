@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CtaTracker } from "@/components/CtaTracker";
+import { ClickTracker } from "@/components/ClickTracker";
 
 const heebo = Heebo({
   variable: "--font-heebo",
@@ -16,11 +17,11 @@ const heebo = Heebo({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "https://zafon-biz.sgolan20.workers.dev"),
   title: {
-    default: "meko.biz | עסקים ובעלי מקצוע מהאזור שלכם",
+    default: "meko.biz | העסקים של הצפון: קונים מהצפון, מחזקים את הצפון",
     template: "%s | meko.biz",
   },
   description:
-    "meko.biz - אינדקס חינמי של עסקים ובעלי מקצוע מקומיים. מצאו שירותים מהאזור שלכם והזמינו ישירות מבעלי העסקים. היום: קריית שמונה, אצבע הגליל ויישובי קו העימות.",
+    "meko.biz - הבית של העסקים העצמאיים בצפון: בעלי מקצוע, מסעדות, יצרנים וחנויות מהגליל, מהגולן ומקו העימות. רבים שולחים לכל הארץ. מזמינים ישירות, בלי עמלות.",
   keywords: [
     "meko",
     "עסקים מקומיים",
@@ -37,14 +38,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "he_IL",
     siteName: "meko.biz",
-    title: "meko.biz | עסקים ובעלי מקצוע מהאזור שלכם",
+    title: "meko.biz | העסקים של הצפון",
     description:
-      "אינדקס חינמי של עסקים ובעלי מקצוע מקומיים. מצאו שירותים מהאזור שלכם והזמינו ישירות.",
+      "קונים מהצפון, מחזקים את הצפון. עסקים מהגליל ומהגולן, רבים שולחים לכל הארץ.",
   },
   twitter: {
     card: "summary_large_image",
     title: "meko.biz",
-    description: "אינדקס חינמי של עסקים ובעלי מקצוע מקומיים",
+    description: "העסקים של הצפון. קונים מהצפון, מחזקים את הצפון.",
   },
   robots: {
     index: true,
@@ -68,6 +69,7 @@ export default function RootLayout({
         <GoogleAnalytics gaId="G-8VFREBTSH6" />
       )}
       <CtaTracker />
+      <ClickTracker />
     </html>
   );
 }

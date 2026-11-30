@@ -8,7 +8,8 @@
  */
 import { clientIp, ensureOwnerUser, findUserByEmail, getCurrentUser, hashPassword, passwordProblem, rateLimit, createSession } from "@/lib/auth";
 import { fail, json, parseBusinessFields, readJson, sameOrigin } from "@/lib/api";
-import { insertBusiness } from "@/lib/db";
+import { getTownArea, insertBusiness } from "@/lib/db";
+import { ACTIVE_AREA_IDS } from "@/lib/regions";
 import { notifyNewSubmission } from "@/lib/notify";
 import { slugify } from "@/lib/utils";
 import { emailSchema } from "@/lib/validation";
@@ -28,6 +29,9 @@ export async function POST(req: Request) {
   const parsed = parseBusinessFields(body);
   if (!parsed.fields) return fail(parsed.error);
   const fields = parsed.fields;
+  if (!ACTIVE_AREA_IDS.includes(await getTownArea(fields.town))) {
+    return fail("כרגע meko.biz פועל רק בצפון. בחרו יישוב מהגליל או מהגולן.");
+  }
 
   let ownerId: string;
   let newAccount = false;

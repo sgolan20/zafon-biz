@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ACTIVE_AREA_IDS } from "@/lib/regions";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -19,7 +20,7 @@ const PROMISES = ["חינם לגמרי, בלי עמלות", "אישור בדרך
 export default async function RegisterPage() {
   const [categories, towns, user, businesses] = await Promise.all([
     getCategories(),
-    getTowns(),
+    getTowns(ACTIVE_AREA_IDS),
     getCurrentUser(),
     getApprovedBusinesses(),
   ]);

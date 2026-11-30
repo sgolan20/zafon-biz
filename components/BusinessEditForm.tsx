@@ -19,7 +19,7 @@ import type { z } from "zod";
 type Fields = z.infer<typeof businessFieldsSchema>;
 
 type FieldDef = {
-  key: keyof Fields;
+  key: Exclude<keyof Fields, "shipsNationwide" | "reopened" | "story">;
   label: string;
   required?: boolean;
   type?: "text" | "textarea" | "tel" | "email" | "category" | "town";
@@ -80,6 +80,9 @@ export function BusinessEditForm({
       openingHours: business.openingHours ?? "",
       facebook: business.facebook ?? "",
       instagram: business.instagram ?? "",
+      shipsNationwide: business.shipsNationwide,
+      reopened: business.reopened,
+      story: business.story ?? "",
     },
   });
 
@@ -166,6 +169,36 @@ export function BusinessEditForm({
         })}
       </div>
 
+      {/* The soul: what makes this business more than a listing */}
+      <fieldset className="rounded-2xl border border-[#eae3d5] bg-[#faf8f3] p-4 sm:p-5 space-y-4">
+        <legend className="px-1 font-extrabold">מה מיוחד בעסק שלכם</legend>
+        <SoulCheckbox
+          {...register("shipsNationwide")}
+          title="אנחנו שולחים או נותנים שירות לכל הארץ"
+          hint="משלוחים, הזמנות אונליין או שירות מרחוק. העסק יופיע ב„הצפון מגיע אליכם”."
+        />
+        <SoulCheckbox
+          {...register("reopened")}
+          title="חזרנו לפעול אחרי המלחמה"
+          hint="העסק נסגר או נפגע בתקופת המלחמה וחזר לעבוד. יוצג תג „חזרנו”."
+        />
+        <label className="block">
+          <span className="block text-sm font-medium text-foreground mb-1">הסיפור שלנו</span>
+          <span className="block text-xs text-muted-foreground mb-1.5">
+            כמה שורות בגוף ראשון: איך התחלתם, מה אתם אוהבים בעבודה, מה הלקוחות לא יודעים עליכם. עד 600
+            תווים.
+          </span>
+          <textarea
+            {...register("story")}
+            rows={5}
+            maxLength={600}
+            placeholder="פתחנו את המאפייה לפני 12 שנה בבית של סבתא..."
+            className={`${inputBase} border-input py-2 resize-y`}
+          />
+          {errors.story && <span className="block text-xs text-destructive mt-1">{errors.story.message}</span>}
+        </label>
+      </fieldset>
+
       <ErrorBox message={error} />
       {saved && (
         <SuccessBox>
@@ -188,5 +221,23 @@ export function BusinessEditForm({
         </a>
       </div>
     </form>
+  );
+}
+
+function SoulCheckbox({
+  title,
+  hint,
+  ...input
+}: { title: string; hint: string } & React.InputHTMLAttributes<HTMLInputElement> & {
+    ref?: React.Ref<HTMLInputElement>;
+  }) {
+  return (
+    <label className="flex items-start gap-3 cursor-pointer">
+      <input type="checkbox" {...input} className="mt-1 h-5 w-5 shrink-0 accent-[#1f4a37]" />
+      <span>
+        <span className="block font-semibold">{title}</span>
+        <span className="block text-sm text-muted-foreground">{hint}</span>
+      </span>
+    </label>
   );
 }

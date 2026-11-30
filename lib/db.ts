@@ -45,7 +45,14 @@ type BusinessRow = {
   shuffle_seed: number;
   cover_key: string | null;
   logo_key: string | null;
+  owner_key: string | null;
+  ships_nationwide: number;
+  reopened: number;
+  story: string;
 };
+
+/** Businesses created before the rebrand to meko.biz are "founding businesses". */
+export const FOUNDING_CUTOFF = "2026-12-01";
 
 const u = <T,>(v: T | null): T | undefined => (v === null ? undefined : v);
 
@@ -92,6 +99,11 @@ export function rowToBusiness(r: BusinessRow): Business {
     shuffleSeed: r.shuffle_seed,
     coverUrl: mediaUrl(r.cover_key),
     logoUrl: mediaUrl(r.logo_key),
+    ownerPhotoUrl: mediaUrl(r.owner_key),
+    shipsNationwide: r.ships_nationwide === 1,
+    reopened: r.reopened === 1,
+    story: r.story || undefined,
+    isFounding: r.created_at < FOUNDING_CUTOFF,
   };
 }
 
@@ -112,6 +124,38 @@ export async function getApprovedBusinesses(areaIds?: string[]): Promise<Busines
     : db.prepare("SELECT * FROM businesses WHERE status = 'approved'");
   const { results } = await stmt.all<BusinessRow>();
   return results.map(rowToBusiness);
+}
+
+/** Today's date in Israel (YYYY-MM-DD). */
+export function israelDay(d = new Date()): string {
+  return d.toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+}
+
+/** +1 call / WhatsApp click for a business today (ignored for unknown ids). */
+export async function recordContactClick(businessId: string, kind: "phone" | "whatsapp") {
+  await getDb()
+    .prepare(
+      `INSERT INTO contact_clicks (business_id, kind, day, n)
+       SELECT id, ?, ?, 1 FROM businesses WHERE id = ? AND status = 'approved'
+       ON CONFLICT (business_id, kind, day) DO UPDATE SET n = n + 1`,
+    )
+    .bind(kind, israelDay(), businessId)
+    .run();
+}
+
+/** Total call + WhatsApp clicks since a day (YYYY-MM-DD), optionally per business. */
+export async function getContactClicks(since: string): Promise<{ total: number; byBusiness: Record<string, { phone: number; whatsapp: number }> }> {
+  const { results } = await getDb()
+    .prepare("SELECT business_id, kind, SUM(n) AS n FROM contact_clicks WHERE day >= ? GROUP BY business_id, kind")
+    .bind(since)
+    .all<{ business_id: string; kind: "phone" | "whatsapp"; n: number }>();
+  const byBusiness: Record<string, { phone: number; whatsapp: number }> = {};
+  let total = 0;
+  for (const r of results) {
+    (byBusiness[r.business_id] ??= { phone: 0, whatsapp: 0 })[r.kind] = r.n;
+    total += r.n;
+  }
+  return { total, byBusiness };
 }
 
 /** Number of approved businesses per area id. */
@@ -216,6 +260,9 @@ export function toBusinessSummary(b: Business): BusinessSummary {
     tags: b.tags,
     coverUrl: b.coverUrl,
     logoUrl: b.logoUrl,
+    shipsNationwide: b.shipsNationwide,
+    reopened: b.reopened,
+    isFounding: b.isFounding,
   };
 }
 
@@ -234,9 +281,14 @@ export type BusinessFields = {
   openingHours?: string;
   facebook?: string;
   instagram?: string;
+  shipsNationwide?: boolean;
+  reopened?: boolean;
+  story?: string;
 };
 
-const FIELD_COLUMNS: Record<keyof BusinessFields, string> = {
+type TextField = Exclude<keyof BusinessFields, "shipsNationwide" | "reopened">;
+
+const FIELD_COLUMNS: Record<TextField, string> = {
   name: "name",
   description: "description",
   category: "category",
@@ -250,6 +302,7 @@ const FIELD_COLUMNS: Record<keyof BusinessFields, string> = {
   openingHours: "opening_hours",
   facebook: "facebook",
   instagram: "instagram",
+  story: "story",
 };
 
 const emptyToNull = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
@@ -265,8 +318,8 @@ export async function insertBusiness(input: {
     .prepare(
       `INSERT INTO businesses (id, owner_id, status, name, slug, description, category, town,
          contact_name, phone, address, whatsapp, email, website, opening_hours, facebook,
-         instagram, created_at, shuffle_seed)
-       VALUES (?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         instagram, created_at, shuffle_seed, ships_nationwide, reopened, story)
+       VALUES (?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       input.id,
@@ -287,21 +340,33 @@ export async function insertBusiness(input: {
       emptyToNull(f.instagram),
       new Date().toISOString(),
       Math.floor(Math.random() * 1_000_000_000),
+      f.shipsNationwide ? 1 : 0,
+      f.reopened ? 1 : 0,
+      f.story?.trim() ?? "",
     )
     .run();
 }
 
 export async function updateBusinessFields(id: string, fields: BusinessFields): Promise<void> {
-  const keys = Object.keys(FIELD_COLUMNS) as (keyof BusinessFields)[];
+  const keys = Object.keys(FIELD_COLUMNS) as TextField[];
   const sets = keys.map((k) => `${FIELD_COLUMNS[k]} = ?`).join(", ");
   const values = keys.map((k) => {
     const v = fields[k];
     if (k === "email") return emptyToNull(v?.toLowerCase());
+    if (k === "story") return v?.trim() ?? "";
     return typeof v === "string" ? (v.trim() ? v.trim() : null) : null;
   });
   await getDb()
-    .prepare(`UPDATE businesses SET ${sets}, updated_at = ? WHERE id = ?`)
-    .bind(...values, new Date().toISOString(), id)
+    .prepare(
+      `UPDATE businesses SET ${sets}, ships_nationwide = ?, reopened = ?, updated_at = ? WHERE id = ?`,
+    )
+    .bind(
+      ...values,
+      fields.shipsNationwide ? 1 : 0,
+      fields.reopened ? 1 : 0,
+      new Date().toISOString(),
+      id,
+    )
     .run();
 }
 

@@ -19,6 +19,8 @@ import { formatPhone, telLink, whatsappLink } from "@/lib/utils";
 import { shuffleWithSeed, getTodayIsraelSeed } from "@/lib/shuffle";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { CoverFallback } from "@/components/BusinessCard";
+import { SoulBadges } from "@/components/SoulBadges";
+import { getStoryForBusiness } from "@/lib/stories";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +54,7 @@ export default async function BusinessPage({ params }: PageProps) {
   if (!business) notFound();
 
   const place = findArea(await getTownArea(business.town));
+  const story = await getStoryForBusiness(business.id);
   const listHref = place ? areaPath(place.region, place.area) : "/";
 
   // Three more businesses from the same category and area, rotating daily.
@@ -172,13 +175,57 @@ export default async function BusinessPage({ params }: PageProps) {
                 </h1>
               </div>
 
+              <SoulBadges
+                reopened={business.reopened}
+                shipsNationwide={business.shipsNationwide}
+                isFounding={business.isFounding}
+                size="md"
+              />
+
               <p className="text-lg sm:text-[19px] leading-[1.75] text-[#2f3b34] whitespace-pre-line">
                 {business.description}
               </p>
 
+              {story && (
+                <Link
+                  href={`/stories/${story.slug}/`}
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-accent-soft px-5 py-4 font-bold text-[#7a5310] hover:bg-accent/30"
+                >
+                  <span>
+                    <span className="block text-xs font-semibold opacity-80">הכירו את העסק</span>
+                    {story.title}
+                  </span>
+                  <span aria-hidden="true">←</span>
+                </Link>
+              )}
+
+              {business.story && (
+                <figure className="flex flex-col sm:flex-row gap-5 rounded-2xl bg-[#faf6ee] p-5 sm:p-6">
+                  {business.ownerPhotoUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={business.ownerPhotoUrl}
+                      alt={`${business.contactName} מ${business.name}`}
+                      className="h-28 w-28 sm:h-32 sm:w-32 shrink-0 rounded-2xl object-cover"
+                    />
+                  )}
+                  <div className="flex flex-col gap-2">
+                    <span className="eyebrow">הסיפור שלנו</span>
+                    <blockquote className="text-[17px] leading-[1.75] text-[#2f3b34] whitespace-pre-line">
+                      {business.story}
+                    </blockquote>
+                    <figcaption className="text-sm font-semibold text-muted-foreground">
+                      {business.contactName}, {business.name}
+                    </figcaption>
+                  </div>
+                </figure>
+              )}
+
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <a
                   href={telLink(business.phone)}
+                  data-track="phone"
+                  data-biz={business.id}
                   className="inline-flex items-center gap-2.5 min-h-[54px] rounded-[14px] bg-primary px-6 text-[17px] font-extrabold text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   <Phone className="h-5 w-5" />
@@ -186,6 +233,8 @@ export default async function BusinessPage({ params }: PageProps) {
                 </a>
                 <a
                   href={whatsappLink(business.whatsapp || business.phone, waMessage)}
+                  data-track="whatsapp"
+                  data-biz={business.id}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 min-h-[54px] rounded-[14px] bg-[#1e8c4e] px-6 text-[17px] font-extrabold text-white hover:opacity-90 transition"
@@ -222,7 +271,7 @@ export default async function BusinessPage({ params }: PageProps) {
                 {business.contactName}
               </Detail>
               <Detail icon={<Phone className="h-[18px] w-[18px]" />} label="טלפון">
-                <a href={telLink(business.phone)} dir="ltr" className="hover:text-primary">
+                <a href={telLink(business.phone)} data-track="phone" data-biz={business.id} dir="ltr" className="hover:text-primary">
                   {formatPhone(business.phone)}
                 </a>
               </Detail>

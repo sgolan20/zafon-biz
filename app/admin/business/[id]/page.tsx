@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { ACTIVE_AREA_IDS } from "@/lib/regions";
 import { getCurrentUser } from "@/lib/auth";
 import { getBusinessById, getCategories, getTowns } from "@/lib/db";
 import { BusinessEditForm } from "@/components/BusinessEditForm";
@@ -19,7 +20,7 @@ export default async function AdminEditBusinessPage({
   const [business, categories, towns] = await Promise.all([
     getBusinessById(id),
     getCategories(),
-    getTowns(),
+    getTowns(ACTIVE_AREA_IDS),
   ]);
   if (!business) notFound();
 
@@ -34,6 +35,7 @@ export default async function AdminEditBusinessPage({
           businessId={business.id}
           coverUrl={business.coverUrl}
           logoUrl={business.logoUrl}
+          ownerUrl={business.ownerPhotoUrl}
         />
       </div>
       <div className="rounded-2xl border bg-white p-6 shadow-sm">

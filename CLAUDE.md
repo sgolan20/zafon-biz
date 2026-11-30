@@ -59,6 +59,25 @@ Pages are server-rendered on each request and read straight from D1 (`export con
   lazy catalog. Empty places show "בקרוב" + a registration invite.
 - `inPlace(name)` builds "ב…" correctly (השרון → בשרון).
 
+### Focus: the north, and the "soul" (Dec 2026)
+
+- Only the `north` region is visible and open for registration (`ACTIVE_AREA_IDS`); the other
+  regions are `hidden` in lib/regions.ts (pages 404, towns kept). `/api/register` rejects towns
+  outside the north. The home page is the north ("קונים מהצפון") with:
+  "העסק של השבוע" (latest story), "הצפון מגיע אליכם" (businesses with `ships_nationwide`,
+  `/?ship=1` filter), the areas, and the directory.
+- Business soul fields (migration 0005): `ships_nationwide`, `reopened` ("חזרנו"), `story`
+  ("הסיפור שלנו", ≤600) and `owner_key` (owner photo, image kind `owner`). "עסק מייסד" =
+  created before `FOUNDING_CUTOFF` (lib/db.ts), shown on the business page only.
+  Badges: [components/SoulBadges.tsx](components/SoulBadges.tsx).
+- Contact clicks: links with `data-track="phone|whatsapp" data-biz=<id>` are counted by
+  [components/ClickTracker.tsx](components/ClickTracker.tsx) → `POST /api/track/` →
+  `contact_clicks` (per business/kind/Israel day, no personal data). Used by the home impact
+  line (shown from 20/month) and the owner's monthly numbers in `/account`.
+- "הכירו את העסק" blog (migration 0006, [lib/stories.ts](lib/stories.ts)): `/stories/`,
+  `/stories/[slug]/`; admin writes at `/admin/stories/` (draft/publish, admin can preview drafts).
+  Body: blank line = paragraph, `## ` = heading, `> ` = quote.
+
 ### Data layer
 
 - [lib/db.ts](lib/db.ts) — all D1 queries, row ↔ `Business` mapping (snake_case columns,

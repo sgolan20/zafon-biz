@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ACTIVE_AREA_IDS } from "@/lib/regions";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -26,7 +27,7 @@ export default async function EditOwnBusinessPage({
   const [business, categories, towns] = await Promise.all([
     getBusinessById(id),
     getCategories(),
-    getTowns(),
+    getTowns(ACTIVE_AREA_IDS),
   ]);
   if (!business || business.ownerId !== user.id) notFound();
 
@@ -52,6 +53,7 @@ export default async function EditOwnBusinessPage({
           businessId={business.id}
           coverUrl={business.coverUrl}
           logoUrl={business.logoUrl}
+          ownerUrl={business.ownerPhotoUrl}
         />
       </section>
       <h2 className="text-lg font-extrabold mb-3">פרטי העסק</h2>

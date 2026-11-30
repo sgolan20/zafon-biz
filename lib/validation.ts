@@ -94,6 +94,11 @@ export const businessRegistrationSchema = z.object({
     .optional()
     .or(z.literal("")),
 
+  // The soul of meko.biz
+  shipsNationwide: z.boolean().optional(),
+  reopened: z.boolean().optional(),
+  story: z.string().max(600, "הסיפור יכול להכיל עד 600 תווים").optional().or(z.literal("")),
+
   // Honeypot - bots tend to fill all fields. Real users won't see this.
   website_url_confirm: z.string().max(0, "שדה חייב להיות ריק").optional(),
 

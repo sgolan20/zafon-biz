@@ -6,6 +6,10 @@
  * Town → area assignment is generated from the CBS locality list by
  * scripts/regions/build-towns.py (district + regional council + name rules).
  *
+ * Focus (Dec 2026): the north only. Other regions stay defined (their towns
+ * and pages come back by removing `hidden`), but are not listed, routed or
+ * open for registration.
+ *
  * URLs: /<region>/ and /<region>/<area>/. Slugs must not collide with the
  * app's top-level routes (about, register, business, …).
  */
@@ -66,6 +70,7 @@ export const REGIONS: Region[] = [
   },
   {
     id: "haifa",
+    hidden: true,
     name: "חיפה והקריות",
     blurb: "חיפה, הקריות והכרמל",
     image: `${IMG}/haifa.jpg`,
@@ -77,6 +82,7 @@ export const REGIONS: Region[] = [
   },
   {
     id: "sharon",
+    hidden: true,
     name: "השרון",
     blurb: "מחדרה ועד הרצליה",
     image: `${IMG}/sharon.jpg`,
@@ -88,6 +94,7 @@ export const REGIONS: Region[] = [
   },
   {
     id: "center",
+    hidden: true,
     name: "מרכז וגוש דן",
     blurb: "תל אביב, גוש דן ופתח תקווה",
     image: `${IMG}/center.jpg`,
@@ -100,6 +107,7 @@ export const REGIONS: Region[] = [
   },
   {
     id: "shfela",
+    hidden: true,
     name: "השפלה",
     blurb: "רחובות, מודיעין והשפלה",
     image: `${IMG}/shfela.jpg`,
@@ -110,6 +118,7 @@ export const REGIONS: Region[] = [
   },
   {
     id: "jerusalem",
+    hidden: true,
     name: "ירושלים והסביבה",
     blurb: "ירושלים, בית שמש והרי ירושלים",
     image: `${IMG}/jerusalem.jpg`,
@@ -121,6 +130,7 @@ export const REGIONS: Region[] = [
   },
   {
     id: "south",
+    hidden: true,
     name: "דרום",
     blurb: "מאשדוד ועד אילת",
     image: `${IMG}/south.jpg`,
@@ -136,6 +146,7 @@ export const REGIONS: Region[] = [
     name: "יהודה ושומרון",
     blurb: "שומרון, בנימין, גוש עציון, הר חברון והבקעה",
     image: `${IMG}/judea-samaria.jpg`,
+    hidden: true,
     areas: [
       { id: "samaria", name: "שומרון", blurb: "אריאל, קרני שומרון, קדומים, אלקנה ואורנית" },
       { id: "binyamin", name: "בנימין ומעלה אדומים", blurb: "מעלה אדומים, מודיעין עילית, גבעת זאב, בית אל ושילה" },
@@ -186,3 +197,6 @@ export function areaHero(region: Region, area: Area): AreaHero {
     }
   );
 }
+
+/** Areas open for listing and registration right now. */
+export const ACTIVE_AREA_IDS = VISIBLE_REGIONS.flatMap((r) => r.areas.map((a) => a.id));

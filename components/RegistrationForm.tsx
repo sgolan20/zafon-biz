@@ -63,7 +63,7 @@ type StepDef = {
   question: string;
   hint?: string;
   placeholder?: string;
-  type: "text" | "textarea" | "tel" | "email" | "url" | "category" | "town" | "password" | "images";
+  type: "text" | "textarea" | "tel" | "email" | "url" | "category" | "town" | "password" | "images" | "yesno";
   inputMode?: "text" | "tel" | "email" | "url";
   ltr?: boolean;
 };
@@ -106,6 +106,28 @@ const STEPS: StepDef[] = [
     question: "רוצים להוסיף תמונה ולוגו?",
     hint: "אופציונלי. עסק עם תמונה בולט הרבה יותר באינדקס. אפשר גם להוסיף אחר כך מהאזור האישי.",
     type: "images",
+  },
+  {
+    key: "shipsNationwide",
+    required: false,
+    question: "אתם שולחים או נותנים שירות לכל הארץ?",
+    hint: "משלוחים, הזמנות אונליין או שירות מרחוק. עסקים כאלה מופיעים ב„הצפון מגיע אליכם” ונחשפים גם לקונים מהמרכז.",
+    type: "yesno",
+  },
+  {
+    key: "reopened",
+    required: false,
+    question: "העסק חזר לפעול אחרי המלחמה?",
+    hint: "אם העסק נסגר או נפגע בתקופת המלחמה וחזר לעבוד, יוצג אצלכם תג „חזרנו”.",
+    type: "yesno",
+  },
+  {
+    key: "story",
+    required: false,
+    question: "ספרו לנו את הסיפור שלכם",
+    hint: "אופציונלי. כמה שורות בגוף ראשון: איך התחלתם, מה אתם אוהבים בעבודה, מה הלקוחות לא יודעים עליכם. זה מה שהופך את העסק לאנושי.",
+    placeholder: "פתחנו את המאפייה לפני 12 שנה בבית של סבתא...",
+    type: "textarea",
   },
   {
     key: "contactName",
@@ -242,6 +264,9 @@ export function RegistrationForm({ categories, towns, loggedInEmail }: Registrat
       openingHours: "",
       facebook: "",
       instagram: "",
+      shipsNationwide: false,
+      reopened: false,
+      story: "",
       website_url_confirm: "",
       accountEmail: "",
       accountPassword: "",
@@ -308,7 +333,7 @@ export function RegistrationForm({ categories, towns, loggedInEmail }: Registrat
       return;
     }
     // Clear any partial value so it doesn't get submitted
-    setValue(current.key, "" as never, { shouldValidate: false });
+    setValue(current.key, (current.type === "yesno" ? false : "") as never, { shouldValidate: false });
     setStep(step + 1);
   }
 
@@ -631,6 +656,34 @@ function StepRenderer({
         />
       )}
 
+      {step.type === "yesno" && step.key !== "images" && (
+        <Controller
+          control={control}
+          name={step.key}
+          render={({ field }) => (
+            <div className="grid grid-cols-2 gap-3 max-w-md">
+              {[
+                { v: true, label: "כן" },
+                { v: false, label: "לא" },
+              ].map((o) => (
+                <button
+                  type="button"
+                  key={o.label}
+                  onClick={() => field.onChange(o.v)}
+                  className={`min-h-14 rounded-xl border-2 text-lg font-bold transition ${
+                    field.value === o.v
+                      ? "border-primary bg-primary-soft text-primary"
+                      : "border-input bg-white hover:border-primary/50"
+                  }`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          )}
+        />
+      )}
+
       {step.type === "category" && (
         <Controller
           control={control}
@@ -750,6 +803,9 @@ function ReviewStep({
     if (s.key === "images") {
       const parts = [images.cover && "תמונה ראשית", images.logo && "לוגו"].filter(Boolean);
       return { ...s, value: parts.join(" + "), idx };
+    }
+    if (s.type === "yesno") {
+      return { ...s, value: values[s.key as FieldKey] ? "כן" : "לא", idx };
     }
     const raw = (values[s.key] as string | undefined)?.toString().trim() || "";
     const v = s.type === "password" && raw ? "•".repeat(raw.length) : raw;
