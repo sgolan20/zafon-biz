@@ -4,6 +4,8 @@ import { getApprovedBusinesses, getAreaCounts, getContactClicks, israelDay, toBu
 import { ACTIVE_AREA_IDS, VISIBLE_REGIONS, areaPath, type AreaHero } from "@/lib/regions";
 import { shuffleWithSeed, getTodayIsraelSeed } from "@/lib/shuffle";
 import { getLatestStory } from "@/lib/stories";
+import { getActiveDeals } from "@/lib/deals";
+import { DealCard } from "@/components/DealCard";
 import { Directory } from "@/components/Directory";
 import { PlaceCards } from "@/components/RegionCards";
 import { BusinessCard } from "@/components/BusinessCard";
@@ -30,11 +32,12 @@ const IMPACT_MIN = 20;
  * week, and the areas of the north.
  */
 export default async function HomePage() {
-  const [areaCounts, businesses, story, clicks] = await Promise.all([
+  const [areaCounts, businesses, story, clicks, deals] = await Promise.all([
     getAreaCounts(),
     getApprovedBusinesses(ACTIVE_AREA_IDS),
     getLatestStory(),
     getContactClicks(`${israelDay().slice(0, 7)}-01`),
+    getActiveDeals(ACTIVE_AREA_IDS, 7),
   ]);
 
   const shippers = shuffleWithSeed(
@@ -74,6 +77,27 @@ export default async function HomePage() {
                   <Link href="/stories/" className="text-sm font-bold text-primary hover:underline">
                     כל הסיפורים ←
                   </Link>
+                </div>
+              </section>
+            )}
+
+            {deals.length > 0 && (
+              <section id="deals" className="container-page pt-16 sm:pt-20 scroll-mt-24">
+                <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+                  <div className="flex flex-col gap-2">
+                    <span className="eyebrow">מתעדכן כל שבוע</span>
+                    <h2 className="text-3xl sm:text-[40px] leading-[1.1] font-extrabold tracking-tight">
+                      מבצעי השבוע בצפון
+                    </h2>
+                  </div>
+                  <Link href="/deals/" className="font-bold text-primary hover:underline">
+                    כל המבצעים ←
+                  </Link>
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-start">
+                  {deals.slice(0, 6).map((d) => (
+                    <DealCard key={d.id} deal={d} />
+                  ))}
                 </div>
               </section>
             )}

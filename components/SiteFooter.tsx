@@ -18,6 +18,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap gap-14">
           <FooterCol title="האתר">
             <FooterLink href="/#areas">האזורים בצפון</FooterLink>
+            <FooterLink href="/deals/">מבצעי השבוע</FooterLink>
             <FooterLink href="/#delivery">הצפון מגיע אליכם</FooterLink>
             <FooterLink href="/stories/">הכירו את העסק</FooterLink>
             <FooterLink href="/#businesses">כל העסקים</FooterLink>

@@ -78,6 +78,17 @@ Pages are server-rendered on each request and read straight from D1 (`export con
   `/stories/[slug]/`; admin writes at `/admin/stories/` (draft/publish, admin can preview drafts).
   Body: blank line = paragraph, `## ` = heading, `> ` = quote.
 
+### Deals and share kit
+
+- "מבצעי השבוע" (migrations 0007-0008, [lib/deals.ts](lib/deals.ts)): an owner (or admin)
+  publishes a deal from the edit page ([components/DealsEditor.tsx](components/DealsEditor.tsx)):
+  title, details, end date (≤30 days), optional photo (shrunk in the browser, R2
+  `businesses/<id>/deal-*`). Max 2 active per business; expired deals just stop showing.
+  Shown on the home page, `/deals/` and the business page ([components/DealCard.tsx](components/DealCard.tsx)).
+- "ערכת שיתוף" ([components/ShareKit.tsx](components/ShareKit.tsx), owner edit page): QR to the
+  business page (`?ref=qr`), a printable sticker and a story image drawn on canvas in the
+  browser (nothing stored), plus a ready WhatsApp message. Uses the `qrcode` package.
+
 ### Data layer
 
 - [lib/db.ts](lib/db.ts) — all D1 queries, row ↔ `Business` mapping (snake_case columns,

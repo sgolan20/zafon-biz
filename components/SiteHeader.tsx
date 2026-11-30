@@ -31,6 +31,7 @@ export function SiteHeader() {
 
         <nav aria-label="ראשי" className="flex items-center gap-1 sm:gap-2">
           <div className="hidden md:flex items-center gap-1">
+            <NavLink href="/deals/">מבצעים</NavLink>
             <NavLink href="/stories/">הכירו את העסק</NavLink>
             <NavLink href="/about/">אודות</NavLink>
             <Link

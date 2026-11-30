@@ -21,6 +21,8 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 import { CoverFallback } from "@/components/BusinessCard";
 import { SoulBadges } from "@/components/SoulBadges";
 import { getStoryForBusiness } from "@/lib/stories";
+import { endsLabel, getDealsForBusiness } from "@/lib/deals";
+import { Megaphone } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +57,7 @@ export default async function BusinessPage({ params }: PageProps) {
 
   const place = findArea(await getTownArea(business.town));
   const story = await getStoryForBusiness(business.id);
+  const deals = await getDealsForBusiness(business.id);
   const listHref = place ? areaPath(place.region, place.area) : "/";
 
   // Three more businesses from the same category and area, rotating daily.
@@ -185,6 +188,22 @@ export default async function BusinessPage({ params }: PageProps) {
               <p className="text-lg sm:text-[19px] leading-[1.75] text-[#2f3b34] whitespace-pre-line">
                 {business.description}
               </p>
+
+              {deals.map((d) => (
+                <div key={d.id} className="flex items-start gap-3 rounded-2xl border border-[#f0dcae] bg-[#fffaf0] px-5 py-4">
+                  {d.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={d.imageUrl} alt="" className="h-20 w-20 shrink-0 rounded-xl object-cover" />
+                  ) : (
+                    <Megaphone className="mt-1 h-5 w-5 shrink-0 text-[#b9771a]" />
+                  )}
+                  <div>
+                    <div className="text-xs font-bold text-[#8a5a10]">מבצע · {endsLabel(d.endsOn)}</div>
+                    <div className="text-lg font-extrabold">{d.title}</div>
+                    {d.details && <div className="text-[15px] text-[#3e4a43]">{d.details}</div>}
+                  </div>
+                </div>
+              ))}
 
               {story && (
                 <Link

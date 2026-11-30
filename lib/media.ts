@@ -74,6 +74,22 @@ export async function removeBusinessImage(businessId: string, kind: ImageKind): 
   if (old?.k) await getEnv().MEDIA.delete(old.k);
 }
 
+/** Stores a deal photo and returns its R2 key (the deal row keeps it). */
+export async function saveDealImage(
+  businessId: string,
+  bytes: Uint8Array,
+  type: { mime: string; ext: string },
+): Promise<string> {
+  const rand = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+  const key = `businesses/${businessId}/deal-${rand}.${type.ext}`;
+  await getEnv().MEDIA.put(key, bytes, { httpMetadata: { contentType: type.mime } });
+  return key;
+}
+
+export async function deleteMediaKey(key: string | null | undefined): Promise<void> {
+  if (key) await getEnv().MEDIA.delete(key);
+}
+
 /** Deletes every image of a business (used when the business is deleted). */
 export async function removeAllBusinessImages(businessId: string): Promise<void> {
   const { MEDIA } = getEnv();

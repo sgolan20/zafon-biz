@@ -7,6 +7,11 @@ import { getCurrentUser } from "@/lib/auth";
 import { getBusinessById, getCategories, getTowns } from "@/lib/db";
 import { BusinessEditForm } from "@/components/BusinessEditForm";
 import { BusinessImagesEditor } from "@/components/BusinessImagesEditor";
+import { DealsEditor } from "@/components/DealsEditor";
+import { ShareKit } from "@/components/ShareKit";
+import { siteUrl } from "@/lib/notify";
+import { MAX_ACTIVE_DEALS, MAX_DEAL_DAYS, addDays, getDealsForBusiness } from "@/lib/deals";
+import { israelDay } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +36,8 @@ export default async function EditOwnBusinessPage({
   ]);
   if (!business || business.ownerId !== user.id) notFound();
 
+  const deals = await getDealsForBusiness(business.id);
+  const today = israelDay();
   return (
     <div className="container-page py-8 sm:py-14 max-w-3xl">
       <Link
@@ -54,6 +61,38 @@ export default async function EditOwnBusinessPage({
           coverUrl={business.coverUrl}
           logoUrl={business.logoUrl}
           ownerUrl={business.ownerPhotoUrl}
+        />
+      </section>
+      {business.status === "approved" && (
+        <section className="mb-6">
+          <h2 className="text-lg font-extrabold mb-1">ערכת שיתוף</h2>
+          <p className="text-sm text-muted-foreground mb-3">
+            מדבקה, תמונה לסטורי והודעה מוכנה, כדי לספר ללקוחות שלכם שאתם ב-meko.
+          </p>
+          <ShareKit
+            business={{
+              name: business.name,
+              town: business.town,
+              category: business.category,
+              coverUrl: business.coverUrl,
+              logoUrl: business.logoUrl,
+            }}
+            pageUrl={`${siteUrl()}/business/${business.slug}/`}
+          />
+        </section>
+      )}
+      <section className="mb-6">
+        <h2 className="text-lg font-extrabold mb-1">מבצעי השבוע</h2>
+        <p className="text-sm text-muted-foreground mb-3">
+          מבצע קצר מופיע בדף הבית, בדף העסק ובעמוד המבצעים, ונעלם לבד בתאריך שתבחרו.
+        </p>
+        <DealsEditor
+          businessId={business.id}
+          deals={deals}
+          today={today}
+          maxDay={addDays(today, MAX_DEAL_DAYS)}
+          maxActive={MAX_ACTIVE_DEALS}
+          approved={business.status === "approved"}
         />
       </section>
       <h2 className="text-lg font-extrabold mb-3">פרטי העסק</h2>
