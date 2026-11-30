@@ -33,7 +33,8 @@ NAFA = {
     51: "gush-dan", 52: "gush-dan", 53: "gush-dan",
     11: "jerusalem-hills",
     61: "ashdod-ashkelon", 62: "beer-sheva",
-    71: "yesha", 72: "yesha", 73: "yesha", 74: "yesha", 75: "yesha", 76: "yesha", 77: "yesha",
+    71: "samaria", 72: "samaria", 73: "samaria", 74: "binyamin", 75: "jordan-valley",
+    76: "etzion", 77: "hebron-hills",
 }
 
 # Regional council → area (overrides the sub-district)
@@ -42,6 +43,8 @@ COUNCIL = {
     "חבל אילות": "arava-eilat", "הערבה התיכונה": "arava-eilat", "תמר": "arava-eilat",
     "מגילות ים המלח": "arava-eilat",
     "דרום השרון": "south-sharon",
+    "שומרון": "samaria", "מטה בנימין": "binyamin", "גוש עציון": "etzion",
+    "הר חברון": "hebron-hills", "ערבות הירדן": "jordan-valley",
 }
 
 # Town name → area (overrides everything). Names as in the CBS list.
@@ -59,6 +62,7 @@ TOWN = {
     "בית שמש": "beit-shemesh",
     "שדרות": "otef",
     "אילת": "arava-eilat",
+    "מעלה אדומים": "binyamin",
 }
 
 # Site towns whose names differ from the CBS list.

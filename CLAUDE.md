@@ -44,14 +44,15 @@ Pages are server-rendered on each request and read straight from D1 (`export con
 
 ### Regions ([lib/regions.ts](lib/regions.ts))
 
-- Two levels in code: 7 visible regions (+ hidden `judea-samaria`) → ~25 areas, with names,
+- Two levels in code: 8 regions → 30 areas, with names,
   blurbs, images (`public/images/regions/`) and an optional custom hero per area
   (`upper-galilee` keeps the original "קונים מהצפון" video hero).
 - Every town has `towns.area_id`; a business belongs to an area **through its town name**
   (`businesses.town` = `towns.name`), so nothing is stored on businesses.
 - Towns = the CBS locality list (1,319, `data/cbs-towns.json`) assigned by
   `scripts/regions/build-towns.py` (sub-district → regional council → town-name rules), which
-  writes `migrations/0003_regions.sql`. The 142 pre-regions towns keep their ids/names.
+  writes `migrations/0003_regions.sql` (0004 later split Judea & Samaria into five areas; the
+  script already has those rules). The 142 pre-regions towns keep their ids/names.
 - Routes: `/` home (whole country + region cards), `/[region]/` (area cards + region
   directory), `/[region]/[area]/` (the old single-region home). All share
   [components/Directory.tsx](components/Directory.tsx); `/businesses.json?areas=a,b` scopes the

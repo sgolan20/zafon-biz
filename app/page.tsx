@@ -41,7 +41,7 @@ export default async function HomePage() {
                 לעסקים הראשונים שלו.
               </p>
             </div>
-            <PlaceCards places={regions} featureFirst />
+            <PlaceCards places={regions} featureFirst={regions.length % 4 === 3} />
           </section>
         }
       />

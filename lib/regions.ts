@@ -134,10 +134,15 @@ export const REGIONS: Region[] = [
   {
     id: "judea-samaria",
     name: "יהודה ושומרון",
-    blurb: "יישובי יהודה ושומרון",
-    image: `${IMG}/jerusalem.jpg`,
-    hidden: true,
-    areas: [{ id: "yesha", name: "יהודה ושומרון", blurb: "יישובי יהודה ושומרון" }],
+    blurb: "שומרון, בנימין, גוש עציון, הר חברון והבקעה",
+    image: `${IMG}/judea-samaria.jpg`,
+    areas: [
+      { id: "samaria", name: "שומרון", blurb: "אריאל, קרני שומרון, קדומים, אלקנה ואורנית" },
+      { id: "binyamin", name: "בנימין ומעלה אדומים", blurb: "מעלה אדומים, מודיעין עילית, גבעת זאב, בית אל ושילה" },
+      { id: "etzion", name: "גוש עציון", blurb: "אפרת, ביתר עילית, אלון שבות ויישובי הגוש" },
+      { id: "hebron-hills", name: "הר חברון", blurb: "קריית ארבע ויישובי הר חברון" },
+      { id: "jordan-valley", name: "בקעת הירדן", blurb: "מעלה אפרים ויישובי הבקעה" },
+    ],
   },
 ];
 
