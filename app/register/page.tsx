@@ -34,7 +34,7 @@ export default async function RegisterPage() {
             הוסיפו את העסק שלכם לאינדקס
           </h1>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            אתם בעלי עסק מקריית שמונה, אצבע הגליל, רמת הגולן או יישובי קו העימות? שאלה אחת בכל
+            יש לכם עסק, בכל מקום בארץ? שאלה אחת בכל
             פעם, שתיים-שלוש דקות בסך הכול.
             {user
               ? " העסק יתווסף לחשבון שלכם."
@@ -70,7 +70,7 @@ export default async function RegisterPage() {
         <div className="sticky top-[76px] h-[calc(100vh-76px)] min-h-[560px]">
           <Image
             src="/images/v2/salon.jpg"
-            alt="ספרית מעצבת שיער במספרה שכונתית בצפון"
+            alt="ספרית מעצבת שיער במספרה שכונתית"
             fill
             sizes="45vw"
             className="object-cover"
@@ -82,7 +82,7 @@ export default async function RegisterPage() {
           <div className="absolute inset-x-0 bottom-0 p-12 flex flex-col gap-3">
             <span className="text-[56px] leading-none font-black text-gold-text">{businesses.length}</span>
             <span className="text-[26px] leading-snug font-extrabold text-white">
-              עסקים מהצפון כבר כאן.
+              עסקים מקומיים כבר כאן.
               <br />
               העסק שלכם הבא בתור.
             </span>

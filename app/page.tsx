@@ -1,66 +1,50 @@
-import { getApprovedBusinesses, getCategories, getTowns, toBusinessSummary } from "@/lib/db";
-import { shuffleWithSeed, getTodayIsraelSeed } from "@/lib/shuffle";
-import { Hero, HeroStats } from "@/components/Hero";
-import { BusinessTypesShowcase } from "@/components/BusinessTypesShowcase";
-import { BusinessGrid } from "@/components/BusinessGrid";
-import { SupportBanner } from "@/components/SupportBanner";
+import { getAreaCounts } from "@/lib/db";
+import { VISIBLE_REGIONS, regionPath, type AreaHero } from "@/lib/regions";
+import { Directory } from "@/components/Directory";
+import { PlaceCards } from "@/components/RegionCards";
 import { JoinSection } from "@/components/JoinSection";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Public home page - rendered on each request from D1.
- *
- * Only the first INITIAL_COUNT businesses are inlined; BusinessGrid
- * lazy-loads the rest from `/businesses.json` on hydration. Both share the
- * same daily shuffle (seed = today's date in Israel), so the order rotates
- * at midnight and no business sits at the top permanently.
- */
-const INITIAL_COUNT = 30;
+const HOME_HERO: AreaHero = {
+  eyebrow: "meko.biz · אינדקס העסקים המקומיים",
+  title: ["כל העסקים המקומיים.", "במקום אחד."],
+  text: "בעלי מקצוע, מסעדות, חנויות ונותני שירות מכל הארץ, לפי אזורים. מוצאים עסק קרוב לבית, מתקשרים או שולחים וואטסאפ ישירות. חינם, בלי עמלות.",
+  image: "/images/regions/home.jpg",
+};
 
+/** meko.biz home: the whole country, and a way into every region. */
 export default async function HomePage() {
-  const [businesses, categories, towns] = await Promise.all([
-    getApprovedBusinesses(),
-    getCategories(),
-    getTowns(),
-  ]);
-
-  const seed = getTodayIsraelSeed();
-  const shuffled = shuffleWithSeed(businesses, seed);
-  const initialBusinesses = shuffled.slice(0, INITIAL_COUNT).map(toBusinessSummary);
-
-  const categoryCounts: Record<string, number> = {};
-  for (const b of businesses) {
-    categoryCounts[b.category] = (categoryCounts[b.category] ?? 0) + 1;
-  }
-
-  // Towns that actually have businesses, most businesses first.
-  const townCounts: Record<string, number> = {};
-  for (const b of businesses) townCounts[b.town] = (townCounts[b.town] ?? 0) + 1;
-  const activeTowns = Object.keys(townCounts).sort((a, b) => townCounts[b] - townCounts[a]);
+  const areaCounts = await getAreaCounts();
+  const regions = VISIBLE_REGIONS.map((r) => ({
+    href: regionPath(r),
+    name: r.name,
+    blurb: r.blurb,
+    image: r.image,
+    count: r.areas.reduce((sum, a) => sum + (areaCounts[a.id] ?? 0), 0),
+  }));
 
   return (
     <>
-      <Hero towns={activeTowns} />
-      <HeroStats
-        businessCount={businesses.length}
-        townCount={towns.length}
-        categoryCount={categories.length}
+      <Directory
+        hero={HOME_HERO}
+        basePath="/"
+        afterHero={
+          <section id="regions" className="container-page pt-20 sm:pt-24 scroll-mt-24">
+            <div className="mb-8 flex max-w-[640px] flex-col gap-2.5">
+              <span className="eyebrow">בחרו אזור</span>
+              <h2 className="text-3xl sm:text-[44px] leading-[1.1] font-extrabold tracking-tight">
+                העסקים הכי קרובים אליכם
+              </h2>
+              <p className="text-lg leading-relaxed text-muted-foreground">
+                כל אזור עם העסקים, בעלי המקצוע והשירותים שלו. אזור שמסומן &quot;בקרוב&quot; מחכה
+                לעסקים הראשונים שלו.
+              </p>
+            </div>
+            <PlaceCards places={regions} featureFirst />
+          </section>
+        }
       />
-
-      <BusinessTypesShowcase categoryCounts={categoryCounts} categoryTotal={categories.length} />
-
-      <section id="businesses" className="container-page pt-16 sm:pt-20 pb-16 scroll-mt-4">
-        <BusinessGrid
-          initialBusinesses={initialBusinesses}
-          totalCount={businesses.length}
-          categories={categories}
-          categoryCounts={categoryCounts}
-          towns={towns}
-        />
-      </section>
-
-      <SupportBanner />
       <div className="h-10" />
       <JoinSection />
     </>

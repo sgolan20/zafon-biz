@@ -4,6 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart, UserRound } from "lucide-react";
 import { Logo } from "./Logo";
+import { REGIONS } from "@/lib/regions";
+
+const HERO_PATH = new RegExp(`^/(${REGIONS.map((r) => r.id).join("|")})/`);
 
 /**
  * Site header. On the home page it floats transparently over the video
@@ -11,7 +14,7 @@ import { Logo } from "./Logo";
  */
 export function SiteHeader() {
   const pathname = usePathname();
-  const overlay = pathname === "/";
+  const overlay = pathname === "/" || HERO_PATH.test(pathname);
 
   return (
     <header
@@ -28,7 +31,7 @@ export function SiteHeader() {
 
         <nav aria-label="ראשי" className="flex items-center gap-1 sm:gap-2">
           <div className="hidden md:flex items-center gap-1">
-            <NavLink href="/#businesses">עסקים</NavLink>
+            <NavLink href="/#regions">אזורים</NavLink>
             <NavLink href="/about/">אודות</NavLink>
             <Link
               href="/support/"

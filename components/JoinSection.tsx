@@ -13,7 +13,7 @@ export function JoinSection() {
     <section className="container-page pb-24 sm:pb-28">
       <div className="grid lg:grid-cols-2 overflow-hidden rounded-[28px] bg-ink">
         <div className="flex flex-col gap-5 sm:gap-6 p-8 sm:p-14">
-          <span className="text-sm font-bold tracking-wide text-gold-text">לבעלי עסקים מהצפון</span>
+          <span className="text-sm font-bold tracking-wide text-gold-text">לבעלי עסקים בכל הארץ</span>
           <h2 className="text-3xl sm:text-[42px] leading-[1.12] font-extrabold tracking-tight text-white">
             העסק שלכם כאן,
             <br />

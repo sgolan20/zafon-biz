@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getApprovedBusinesses } from "@/lib/db";
 import { siteUrl } from "@/lib/notify";
+import { VISIBLE_REGIONS, areaPath, regionPath } from "@/lib/regions";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority: 0.8,
   }));
+
+  const placeEntries: MetadataRoute.Sitemap = VISIBLE_REGIONS.flatMap((r) => [
+    { url: `${SITE_URL}${regionPath(r)}`, changeFrequency: "daily" as const, priority: 0.9 },
+    ...r.areas.map((a) => ({
+      url: `${SITE_URL}${areaPath(r, a)}`,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+    })),
+  ]);
 
   return [
     {
@@ -34,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...placeEntries,
     ...businessEntries,
   ];
 }

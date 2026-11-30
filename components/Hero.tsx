@@ -2,26 +2,38 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Search } from "lucide-react";
 import { HeroVideo } from "./HeroVideo";
+import type { AreaHero } from "@/lib/regions";
 
 const POPULAR = ["תיירות ואירוח", "מסעדנות וקייטרינג", "טיפולים ובריאות", "חקלאות ומזון מקומי"];
 
 /**
- * Full-bleed hero: looping aerial video of the Hula valley and Mount Hermon,
- * headline, and a search bar that submits to the directory below
- * (?q=…&town=… — BusinessGrid reads them on load).
+ * Full-bleed hero for the home page and area pages: a photo (or looping
+ * video), headline, and a search bar that submits to the directory below on
+ * the same page (`basePath?q=…&town=…#businesses`, read by BusinessGrid).
  */
-export function Hero({ towns }: { towns: string[] }) {
+export function Hero({
+  towns,
+  hero,
+  basePath = "/",
+  children,
+}: {
+  towns: string[];
+  hero: AreaHero;
+  basePath?: string;
+  /** Extra content under the search (e.g. region shortcuts on the home page). */
+  children?: React.ReactNode;
+}) {
   return (
     <section className="relative min-h-[720px] sm:min-h-[780px] overflow-hidden bg-ink-deep">
       <Image
-        src="/images/v2/hero.jpg"
+        src={hero.image}
         alt=""
         fill
         priority
         sizes="100vw"
         className="object-cover"
       />
-      <HeroVideo src="/images/v2/hero.mp4" poster="/images/v2/hero.jpg" />
+      {hero.video && <HeroVideo src={hero.video} poster={hero.image} />}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(to_left,rgba(14,32,24,0.9)_0%,rgba(14,32,24,0.6)_45%,rgba(14,32,24,0.15)_100%)] max-md:bg-[rgba(14,32,24,0.62)]"
@@ -35,23 +47,22 @@ export function Hero({ towns }: { towns: string[] }) {
         <div className="max-w-[680px] flex flex-col gap-5 sm:gap-6">
           <span className="self-start inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-2 text-sm font-semibold text-white backdrop-blur-sm">
             <span className="h-2 w-2 rounded-full bg-accent" />
-            אינדקס עסקים מהגליל העליון, הגולן וקו העימות
+            {hero.eyebrow}
           </span>
 
           <h1 className="text-[42px] sm:text-[56px] lg:text-[68px] leading-[1.03] font-black tracking-tight text-white">
-            קונים מהצפון.
+            {hero.title[0]}
             <br />
-            <span className="text-gold-text">מחזקים את הצפון.</span>
+            <span className="text-gold-text">{hero.title[1]}</span>
           </h1>
 
           <p className="text-lg sm:text-xl leading-relaxed text-[#ede8dd] max-w-[560px]">
-            בעלי מקצוע, מסעדות, חקלאים, צימרים ויוצרים מקריית שמונה ויישובי הסביבה. כל הזמנה
-            מהם היא תמיכה ישירה בכלכלה של האזור.
+            {hero.text}
           </p>
 
           <form
             role="search"
-            action="/#businesses"
+            action={`${basePath}#businesses`}
             method="get"
             className="mt-2 flex flex-col sm:flex-row sm:items-center gap-2 rounded-2xl bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
           >
@@ -94,13 +105,14 @@ export function Hero({ towns }: { towns: string[] }) {
             {POPULAR.map((c) => (
               <Link
                 key={c}
-                href={`/?cat=${encodeURIComponent(c)}#businesses`}
+                href={`${basePath}?cat=${encodeURIComponent(c)}#businesses`}
                 className="rounded-full bg-white/15 px-3 py-1.5 text-sm text-white hover:bg-white/25 transition-colors"
               >
                 {c}
               </Link>
             ))}
           </div>
+          {children}
         </div>
       </div>
     </section>
@@ -112,14 +124,16 @@ export function HeroStats({
   businessCount,
   townCount,
   categoryCount,
+  townLabel = "יישובים",
 }: {
   businessCount: number;
   townCount: number;
   categoryCount: number;
+  townLabel?: string;
 }) {
   const items = [
     { value: businessCount, label: "עסקים פעילים באינדקס" },
-    { value: townCount, label: "יישובים בצפון" },
+    { value: townCount, label: townLabel },
     { value: categoryCount, label: "תחומי עיסוק" },
   ];
   return (

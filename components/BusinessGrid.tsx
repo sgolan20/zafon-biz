@@ -18,6 +18,10 @@ interface BusinessGridProps {
   /** Category name → number of approved businesses in it (computed server-side). */
   categoryCounts: Record<string, number>;
   towns: Town[];
+  /** Limit the lazy-loaded catalog to these areas (area/region pages). */
+  areaIds?: string[];
+  /** Shown as "<n> <countLabel>", e.g. "עסקים בגליל המערבי". */
+  countLabel?: string;
 }
 
 /** How many extra businesses to reveal each time the sentinel scrolls into view. */
@@ -29,6 +33,8 @@ export function BusinessGrid({
   categories,
   categoryCounts,
   towns,
+  areaIds,
+  countLabel = "עסקים",
 }: BusinessGridProps) {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
@@ -57,7 +63,7 @@ export function BusinessGrid({
   useEffect(() => {
     if (fullLoaded) return;
     let cancelled = false;
-    fetch("/businesses.json")
+    fetch(areaIds ? `/businesses.json?areas=${areaIds.join(",")}` : "/businesses.json")
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<BusinessSummary[]>;
@@ -74,6 +80,8 @@ export function BusinessGrid({
     return () => {
       cancelled = true;
     };
+    // areaIds is fixed for the page's lifetime.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fullLoaded]);
 
   // Pre-fill filters from the URL — the hero search form and the category
@@ -326,7 +334,7 @@ export function BusinessGrid({
         <p className="text-sm text-muted-foreground">
           {hasFilters
             ? `נמצאו ${filtered.length} מתוך ${totalForLabel} עסקים`
-            : `${totalForLabel} עסקים מהצפון`}
+            : `${totalForLabel} ${countLabel}`}
           {selectedCategory && (
             <>
               {" "}• קטגוריה: <span className="font-semibold text-foreground">{selectedCategory}</span>

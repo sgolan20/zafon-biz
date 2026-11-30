@@ -23,15 +23,19 @@ const FACES: Face[] = [
 export function BusinessTypesShowcase({
   categoryCounts,
   categoryTotal,
+  basePath = "/",
+  eyebrow = "הפנים של העסקים המקומיים",
 }: {
   categoryCounts: Record<string, number>;
   categoryTotal: number;
+  basePath?: string;
+  eyebrow?: string;
 }) {
   return (
     <section id="faces" className="container-page pt-24 sm:pt-28 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-5 mb-9">
         <div className="flex flex-col gap-2.5 max-w-[640px]">
-          <span className="eyebrow">הפנים של הצפון</span>
+          <span className="eyebrow">{eyebrow}</span>
           <h2 className="text-3xl sm:text-[44px] leading-[1.1] font-extrabold tracking-tight">
             מהפרדס ועד המספרה בשכונה
           </h2>
@@ -41,7 +45,7 @@ export function BusinessTypesShowcase({
           </p>
         </div>
         <Link
-          href="/#businesses"
+          href={`${basePath}#businesses`}
           className="inline-flex items-center gap-2 min-h-11 rounded-xl border border-input px-4 font-bold hover:bg-white transition-colors"
         >
           כל {categoryTotal} התחומים
@@ -55,7 +59,7 @@ export function BusinessTypesShowcase({
           return (
             <Link
               key={f.category}
-              href={`/?cat=${encodeURIComponent(f.category)}#businesses`}
+              href={`${basePath}?cat=${encodeURIComponent(f.category)}#businesses`}
               className="group relative block aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-[20px] bg-primary"
             >
               <Image

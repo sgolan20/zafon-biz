@@ -1,0 +1,854 @@
+[
+{
+"id": "abybym",
+"name": "אביבים",
+"region": "גליל עליון",
+"is_border_community": 1
+},
+{
+"id": "abyrym",
+"name": "אבירים",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "abn-mnchm",
+"name": "אבן מנחם",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "abny-aytn",
+"name": "אבני איתן",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "admyt",
+"name": "אדמית",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "avdm",
+"name": "אודם",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "avr-hgnvz",
+"name": "אור הגנוז",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "avrtl",
+"name": "אורטל",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "ayylt-hshchr",
+"name": "איילת השחר",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "aylvn",
+"name": "אילון",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "al-rvm",
+"name": "אל-רום",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "alvny-hbshn",
+"name": "אלוני הבשן",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "aly-ad",
+"name": "אלי-עד",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "alyplt",
+"name": "אליפלט",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "alkvsh",
+"name": "אלקוש",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "amyrym",
+"name": "אמירים",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "amnvn",
+"name": "אמנון",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "anyam",
+"name": "אניעם",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "bvkaata",
+"name": "בוקעאתא",
+"region": "רמת הגולן",
+"is_border_community": 1
+},
+{
+"id": "byryh",
+"name": "ביריה",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "byt-hll",
+"name": "בית הלל",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "bny-yhvdh",
+"name": "בני יהודה",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "btzt",
+"name": "בצת",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "br-yvchay",
+"name": "בר יוחאי",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "bram",
+"name": "ברעם",
+"region": "גליל עליון",
+"is_border_community": 1
+},
+{
+"id": "gbat-yvab",
+"name": "גבעת יואב",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "gdvt",
+"name": "גדות",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "gvnn",
+"name": "גונן",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "gvrn",
+"name": "גורן",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "grnvt-hglyl",
+"name": "גרנות הגליל",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "gshr-hzyv",
+"name": "גשר הזיו",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "dvbb",
+"name": "דוב\"ב",
+"region": "גליל עליון",
+"is_border_community": 1
+},
+{
+"id": "dyshvn",
+"name": "דישון",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "dltvn",
+"name": "דלתון",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "dn",
+"name": "דן",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "dpnh",
+"name": "דפנה",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "hgvshrym",
+"name": "הגושרים",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "hr-chlvtz",
+"name": "הר חלוץ",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "zrayt",
+"name": "זרעית",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "chd-ns",
+"name": "חד נס",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "chvlth",
+"name": "חולתה",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "chvsn",
+"name": "חוסן",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "chvrpysh",
+"name": "חורפיש",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "chzvn",
+"name": "חזון",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "chyspyn",
+"name": "חיספין",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "chnyth",
+"name": "חניתה",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "chtzvr-hglylyt",
+"name": "חצור הגלילית",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "tpchvt",
+"name": "טפחות",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "yvntn",
+"name": "יונתן",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "ychyam",
+"name": "יחיעם",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "yarh",
+"name": "יערה",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "yptch",
+"name": "יפתח",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "yravn",
+"name": "יראון",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "kbry",
+"name": "כברי",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "kdyth",
+"name": "כדיתה",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "kvrzym",
+"name": "כורזים",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "kchl",
+"name": "כחל",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "klyl",
+"name": "כליל",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "klnyt",
+"name": "כלנית",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "knf",
+"name": "כנף",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "kpr-blvm",
+"name": "כפר בלום",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "kpr-glady",
+"name": "כפר גלעדי",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "kpr-hnshya",
+"name": "כפר הנשיא",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "kpr-chvshn",
+"name": "כפר חושן",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "kpr-chnnyh",
+"name": "כפר חנניה",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "kpr-yvbl",
+"name": "כפר יובל",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "kpr-sald",
+"name": "כפר סאלד",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "kpr-shmay",
+"name": "כפר שמאי",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "krkvm",
+"name": "כרכום",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "krm-bn-zmrh",
+"name": "כרם בן זמרה",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "lhbvt-hbshn",
+"name": "להבות הבשן",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "lybnym",
+"name": "ליבנים",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "lymn",
+"name": "לימן",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "lpydvt",
+"name": "לפידות",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "mgdl-shms",
+"name": "מג'דל שמס",
+"region": "רמת הגולן",
+"is_border_community": 1
+},
+{
+"id": "mchnyym",
+"name": "מחניים",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "mtvlh",
+"name": "מטולה",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "myrvn",
+"name": "מירון",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "mlkyh",
+"name": "מלכיה",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "mnrh",
+"name": "מנרה",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "msadh",
+"name": "מסעדה",
+"region": "רמת הגולן",
+"is_border_community": 1
+},
+{
+"id": "mavnh",
+"name": "מעונה",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "mayyn-brvk",
+"name": "מעיין ברוך",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "malh-gmla",
+"name": "מעלה גמלא",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "malvt-trshycha",
+"name": "מעלות-תרשיחא",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "mtzvbh",
+"name": "מצובה",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "mrglyvt",
+"name": "מרגליות",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "mrvm-gvln",
+"name": "מרום גולן",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "mshgb-am",
+"name": "משגב עם",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "mshmr-hyrdn",
+"name": "משמר הירדן",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "navt-gvln",
+"name": "נאות גולן",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "navt-mrdky",
+"name": "נאות מרדכי",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "nhryh",
+"name": "נהריה",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "nvb",
+"name": "נוב",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "nvvh-atyb",
+"name": "נווה אטיב",
+"region": "רמת הגולן",
+"is_border_community": 1
+},
+{
+"id": "nvvh-zyv",
+"name": "נווה זיו",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "ntvah",
+"name": "נטועה",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "ntvr",
+"name": "נטור",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "nmrvd",
+"name": "נמרוד",
+"region": "רמת הגולן",
+"is_border_community": 1
+},
+{
+"id": "ns-amym",
+"name": "נס עמים",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "sasa",
+"name": "סאסא",
+"region": "גליל עליון",
+"is_border_community": 1
+},
+{
+"id": "sar",
+"name": "סער",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "abdvn",
+"name": "עבדון",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "ayn-al-asd",
+"name": "עין אל-אסד",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "ayn-zyvvn",
+"name": "עין זיוון",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "ayn-yakb",
+"name": "עין יעקב",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "ayn-kynyh",
+"name": "עין קיניה",
+"region": "רמת הגולן",
+"is_border_community": 1
+},
+{
+"id": "almh",
+"name": "עלמה",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "amvkh",
+"name": "עמוקה",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "amyad",
+"name": "עמיעד",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "amyr",
+"name": "עמיר",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "arb-al-aramshh",
+"name": "ערב אל-עראמשה",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "pkyayn",
+"name": "פקיעין",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "pkyayn-hchdshh",
+"name": "פקיעין החדשה",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "prvd",
+"name": "פרוד",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "tzbavn",
+"name": "צבעון",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "tzvryal",
+"name": "צוריאל",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "tzpt",
+"name": "צפת",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "kdmt-tzby",
+"name": "קדמת צבי",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "kla-alvn",
+"name": "קלע אלון",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "ktzryn",
+"name": "קצרין",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "kryyt-shmvnh",
+"name": "קריית שמונה",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "ksht",
+"name": "קשת",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "rash-hnkrh",
+"name": "ראש הנקרה",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "rash-pynh",
+"name": "ראש פינה",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "rgbh",
+"name": "רגבה",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "rychanyh",
+"name": "ריחאניה",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "rmvt",
+"name": "רמות",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "rmvt-nptly",
+"name": "רמות נפתלי",
+"region": "אצבע הגליל",
+"is_border_community": 1
+},
+{
+"id": "rmt-mgshymym",
+"name": "רמת מגשימים",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "shar-yshvb",
+"name": "שאר ישוב",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "shdh-alyazr",
+"name": "שדה אליעזר",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "shdh-nchmyh",
+"name": "שדה נחמיה",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "shvmrh",
+"name": "שומרה",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "shzvr",
+"name": "שזור",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "shlvmy",
+"name": "שלומי",
+"region": "מערב הגליל",
+"is_border_community": 1
+},
+{
+"id": "shmyr",
+"name": "שמיר",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "shmrt",
+"name": "שמרת",
+"region": "מערב הגליל",
+"is_border_community": 0
+},
+{
+"id": "shnyr",
+"name": "שניר",
+"region": "אצבע הגליל",
+"is_border_community": 0
+},
+{
+"id": "shal",
+"name": "שעל",
+"region": "רמת הגולן",
+"is_border_community": 0
+},
+{
+"id": "shpr",
+"name": "שפר",
+"region": "גליל עליון",
+"is_border_community": 0
+},
+{
+"id": "shtvlh",
+"name": "שתולה",
+"region": "מערב הגליל",
+"is_border_community": 1
+}
+]

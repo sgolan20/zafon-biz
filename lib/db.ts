@@ -95,11 +95,43 @@ export function rowToBusiness(r: BusinessRow): Business {
   };
 }
 
-export async function getApprovedBusinesses(): Promise<Business[]> {
-  const { results } = await getDb()
-    .prepare("SELECT * FROM businesses WHERE status = 'approved'")
-    .all<BusinessRow>();
+/**
+ * Approved businesses, optionally only those whose town is in one of the
+ * given areas (a business belongs to an area through its town).
+ */
+export async function getApprovedBusinesses(areaIds?: string[]): Promise<Business[]> {
+  if (areaIds && areaIds.length === 0) return [];
+  const db = getDb();
+  const stmt = areaIds
+    ? db
+        .prepare(
+          `SELECT b.* FROM businesses b JOIN towns t ON t.name = b.town
+           WHERE b.status = 'approved' AND t.area_id IN (${areaIds.map(() => "?").join(",")})`,
+        )
+        .bind(...areaIds)
+    : db.prepare("SELECT * FROM businesses WHERE status = 'approved'");
+  const { results } = await stmt.all<BusinessRow>();
   return results.map(rowToBusiness);
+}
+
+/** Number of approved businesses per area id. */
+export async function getAreaCounts(): Promise<Record<string, number>> {
+  const { results } = await getDb()
+    .prepare(
+      `SELECT t.area_id AS area, COUNT(*) AS n FROM businesses b JOIN towns t ON t.name = b.town
+       WHERE b.status = 'approved' GROUP BY t.area_id`,
+    )
+    .all<{ area: string; n: number }>();
+  return Object.fromEntries(results.map((r) => [r.area, r.n]));
+}
+
+/** Area id of a town, by name ("" if unknown). */
+export async function getTownArea(townName: string): Promise<string> {
+  const row = await getDb()
+    .prepare("SELECT area_id FROM towns WHERE name = ? LIMIT 1")
+    .bind(townName)
+    .first<{ area_id: string }>();
+  return row?.area_id ?? "";
 }
 
 export async function getBusinessBySlug(slug: string): Promise<Business | null> {
@@ -142,15 +174,30 @@ export async function getCategories(): Promise<Category[]> {
   return results.map((c) => ({ id: c.id, name: c.name, icon: c.icon, order: c.sort_order }));
 }
 
-export async function getTowns(): Promise<Town[]> {
-  const { results } = await getDb()
-    .prepare("SELECT id, name, region, is_border_community FROM towns ORDER BY name")
-    .all<{ id: string; name: string; region: string; is_border_community: number }>();
+/** All towns, or only those in the given areas. */
+export async function getTowns(areaIds?: string[]): Promise<Town[]> {
+  const db = getDb();
+  const cols = "id, name, region, is_border_community, area_id";
+  const stmt = areaIds
+    ? db
+        .prepare(
+          `SELECT ${cols} FROM towns WHERE area_id IN (${areaIds.map(() => "?").join(",")}) ORDER BY name`,
+        )
+        .bind(...areaIds)
+    : db.prepare(`SELECT ${cols} FROM towns ORDER BY name`);
+  const { results } = await stmt.all<{
+    id: string;
+    name: string;
+    region: string;
+    is_border_community: number;
+    area_id: string;
+  }>();
   return results.map((t) => ({
     id: t.id,
     name: t.name,
     region: t.region,
     isBorderCommunity: t.is_border_community === 1,
+    areaId: t.area_id,
   }));
 }
 

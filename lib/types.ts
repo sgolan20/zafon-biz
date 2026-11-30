@@ -90,6 +90,8 @@ export interface Town {
   name: string;
   region: string;
   isBorderCommunity: boolean;
+  /** meko.biz area (lib/regions.ts), e.g. "upper-galilee". */
+  areaId: string;
 }
 
 export type UserRole = "owner" | "admin";

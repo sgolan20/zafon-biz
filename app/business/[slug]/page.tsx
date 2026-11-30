@@ -13,7 +13,8 @@ import {
   User,
   Navigation,
 } from "lucide-react";
-import { getApprovedBusinesses, getBusinessBySlug } from "@/lib/db";
+import { getApprovedBusinesses, getBusinessBySlug, getTownArea } from "@/lib/db";
+import { areaPath, findArea, regionPath } from "@/lib/regions";
 import { formatPhone, telLink, whatsappLink } from "@/lib/utils";
 import { shuffleWithSeed, getTodayIsraelSeed } from "@/lib/shuffle";
 import { FavoriteButton } from "@/components/FavoriteButton";
@@ -50,8 +51,11 @@ export default async function BusinessPage({ params }: PageProps) {
   const business = await getBusinessBySlug(decodeURIComponent(slug));
   if (!business) notFound();
 
-  // Three more businesses from the same category, rotating daily.
-  const sameCategory = (await getApprovedBusinesses()).filter(
+  const place = findArea(await getTownArea(business.town));
+  const listHref = place ? areaPath(place.region, place.area) : "/";
+
+  // Three more businesses from the same category and area, rotating daily.
+  const sameCategory = (await getApprovedBusinesses(place ? [place.area.id] : undefined)).filter(
     (b) => b.category === business.category && b.id !== business.id,
   );
   const more = shuffleWithSeed(sameCategory, getTodayIsraelSeed()).slice(0, 3);
@@ -108,12 +112,24 @@ export default async function BusinessPage({ params }: PageProps) {
         />
         <div className="container-page relative flex h-full items-end pb-16 sm:pb-20">
           <nav aria-label="פירורי לחם" className="flex flex-wrap items-center gap-2 text-sm text-[#e8e2d4]">
-            <Link href="/" className="text-white hover:underline">
-              כל העסקים
-            </Link>
+            {place ? (
+              <>
+                <Link href={regionPath(place.region)} className="text-white hover:underline">
+                  {place.region.name}
+                </Link>
+                <span aria-hidden="true">/</span>
+                <Link href={listHref} className="text-white hover:underline">
+                  {place.area.name}
+                </Link>
+              </>
+            ) : (
+              <Link href="/" className="text-white hover:underline">
+                כל העסקים
+              </Link>
+            )}
             <span aria-hidden="true">/</span>
             <Link
-              href={`/?cat=${encodeURIComponent(business.category)}#businesses`}
+              href={`${listHref}?cat=${encodeURIComponent(business.category)}#businesses`}
               className="text-white hover:underline"
             >
               {business.category}
@@ -181,6 +197,7 @@ export default async function BusinessPage({ params }: PageProps) {
               </div>
             </article>
 
+            {place?.region.id === "north" && (
             <div className="flex items-center gap-4 sm:gap-5 rounded-[20px] bg-ink px-6 sm:px-8 py-6 text-white">
               <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-accent">
                 <Heart className="h-6 w-6 text-accent-foreground" />
@@ -194,6 +211,7 @@ export default async function BusinessPage({ params }: PageProps) {
                 </span>
               </div>
             </div>
+            )}
           </div>
 
           {/* Sidebar */}
@@ -262,7 +280,7 @@ export default async function BusinessPage({ params }: PageProps) {
                 עוד ב{business.category}
               </h2>
               <Link
-                href={`/?cat=${encodeURIComponent(business.category)}#businesses`}
+                href={`${listHref}?cat=${encodeURIComponent(business.category)}#businesses`}
                 className="font-bold text-primary hover:underline"
               >
                 לכל {sameCategory.length + 1} העסקים בתחום

@@ -26,7 +26,8 @@ Wrangler is pinned to the "Shahar Golan" Cloudflare account via `account_id` in 
 ## Architecture
 
 **meko.biz** (formerly "תומכים בצפון - קונים נכון"): a free Hebrew, RTL directory of local
-businesses. Today all businesses and towns are in northern Israel; regions are planned.
+businesses across Israel, organised by region → area (see "Regions" below). The original
+businesses are all in the north.
 Brand name/tagline live in [lib/site.ts](lib/site.ts); logo set in `public/brand/meko/`, built by
 `node scripts/brand/build-logo.mjs` from `brand/meko-logo-options/1-pin-storefront.png`
 (GPT Image 2.6 in Kolbo). `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts` = site/app icons.
@@ -40,6 +41,22 @@ Pages are server-rendered on each request and read straight from D1 (`export con
 "force-dynamic"`), so approvals and owner edits show up immediately — no rebuilds, no cron.
 `next.config.ts` keeps `trailingSlash: true`, so **API calls must end with `/`**
 (otherwise a 308 redirect).
+
+### Regions ([lib/regions.ts](lib/regions.ts))
+
+- Two levels in code: 7 visible regions (+ hidden `judea-samaria`) → ~25 areas, with names,
+  blurbs, images (`public/images/regions/`) and an optional custom hero per area
+  (`upper-galilee` keeps the original "קונים מהצפון" video hero).
+- Every town has `towns.area_id`; a business belongs to an area **through its town name**
+  (`businesses.town` = `towns.name`), so nothing is stored on businesses.
+- Towns = the CBS locality list (1,319, `data/cbs-towns.json`) assigned by
+  `scripts/regions/build-towns.py` (sub-district → regional council → town-name rules), which
+  writes `migrations/0003_regions.sql`. The 142 pre-regions towns keep their ids/names.
+- Routes: `/` home (whole country + region cards), `/[region]/` (area cards + region
+  directory), `/[region]/[area]/` (the old single-region home). All share
+  [components/Directory.tsx](components/Directory.tsx); `/businesses.json?areas=a,b` scopes the
+  lazy catalog. Empty places show "בקרוב" + a registration invite.
+- `inPlace(name)` builds "ב…" correctly (השרון → בשרון).
 
 ### Data layer
 
