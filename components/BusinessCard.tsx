@@ -17,32 +17,43 @@ export function initial(name: string): string {
 }
 
 /**
- * Branded stand-in when a business has no main photo yet: forest green with
- * the Hermon ridge line and a large faded initial.
+ * Branded stand-in when a business has no main photo yet, in the meko.biz
+ * look: forest green, the shop's striped gold awning along the top, and a
+ * large faded map pin.
  */
 export function CoverFallback({ name }: { name: string }) {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#1f4a37_0%,#10231a_100%)]">
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-6 left-4 select-none text-[120px] font-black leading-none text-white/[0.07]"
-      >
-        {initial(name)}
-      </span>
+    <div
+      aria-label={name}
+      className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#1f4a37_0%,#10231a_100%)]"
+    >
+      {/* Awning: alternating gold stripes with a scalloped edge */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 400 120"
+        viewBox="0 0 400 34"
         preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-1/2 w-full"
+        className="absolute inset-x-0 top-0 h-[13%] w-full opacity-90"
+      >
+        {Array.from({ length: 10 }, (_, i) => (
+          <path
+            key={i}
+            d={`M${i * 40} 0 H${i * 40 + 40} V22 a20 12 0 0 1 -40 0 Z`}
+            fill={i % 2 ? "#c98f2c" : "#e9a93b"}
+          />
+        ))}
+      </svg>
+      {/* Faded map pin with a door, echoing the logo mark */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 130"
+        className="absolute -bottom-6 left-5 h-[78%] w-auto text-white/[0.07]"
       >
         <path
-          d="M0 95 C60 80 90 88 140 70 S220 40 260 30 L282 18 300 34 C330 50 360 62 400 70"
-          fill="none"
-          stroke="#e9a93b"
-          strokeOpacity="0.55"
-          strokeWidth="2"
+          fill="currentColor"
+          fillRule="evenodd"
+          d="M50 0C22.4 0 0 22.1 0 49.4 0 84.6 50 130 50 130s50-45.4 50-80.6C100 22.1 77.6 0 50 0Zm0 22a27 27 0 1 0 0 54 27 27 0 0 0 0-54Z"
         />
-        <circle cx="282" cy="10" r="6" fill="#e9a93b" fillOpacity="0.7" />
+        <rect x="41" y="46" width="18" height="30" rx="2" fill="currentColor" />
       </svg>
     </div>
   );
