@@ -37,17 +37,17 @@ export async function sendPasswordEmail(to: string, link: string): Promise<boole
     console.warn("[email] disabled — no EMAIL binding / EMAIL_FROM; link not sent to", to);
     return false;
   }
-  const subject = "קביעת סיסמה - תומכים בצפון";
-  const text = `שלום,\n\nכדי לקבוע סיסמה לחשבון שלכם באתר "תומכים בצפון - קונים נכון" היכנסו לקישור:\n${link}\n\nהקישור תקף לזמן מוגבל ולשימוש אחד. אם לא ביקשתם - אפשר להתעלם מהמייל.`;
+  const subject = "קביעת סיסמה - meko.biz";
+  const text = `שלום,\n\nכדי לקבוע סיסמה לחשבון שלכם באתר meko.biz היכנסו לקישור:\n${link}\n\nהקישור תקף לזמן מוגבל ולשימוש אחד. אם לא ביקשתם - אפשר להתעלם מהמייל.`;
   const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6">
 <p>שלום,</p>
-<p>כדי לקבוע סיסמה לחשבון שלכם באתר <b>תומכים בצפון - קונים נכון</b> לחצו על הכפתור:</p>
+<p>כדי לקבוע סיסמה לחשבון שלכם באתר <b>meko.biz</b> לחצו על הכפתור:</p>
 <p><a href="${escapeHtml(link)}" style="display:inline-block;background:#1d4ed8;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">קביעת סיסמה</a></p>
 <p style="color:#666;font-size:13px">הקישור תקף לזמן מוגבל ולשימוש אחד. אם לא ביקשתם - אפשר להתעלם מהמייל.</p>
 </div>`;
   try {
     await env.EMAIL.send({
-      from: { name: "תומכים בצפון", email: env.EMAIL_FROM },
+      from: { name: "meko.biz", email: env.EMAIL_FROM },
       to,
       subject,
       text,
@@ -74,7 +74,7 @@ export async function notifyNewSubmission(b: {
   if (!env.EMAIL || !env.EMAIL_FROM || !env.ADMIN_EMAIL) return;
   try {
     await env.EMAIL.send({
-      from: { name: "תומכים בצפון", email: env.EMAIL_FROM },
+      from: { name: "meko.biz", email: env.EMAIL_FROM },
       to: env.ADMIN_EMAIL,
       subject: `עסק חדש ממתין לאישור: ${b.name}`,
       text: `${b.name} (${b.category}, ${b.town}) נרשם וממתין לאישור.\n\n${siteUrl()}/admin/`,

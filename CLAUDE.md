@@ -25,7 +25,12 @@ Wrangler is pinned to the "Shahar Golan" Cloudflare account via `account_id` in 
 
 ## Architecture
 
-Hebrew, RTL directory of businesses in northern Israel. Everything runs on Cloudflare:
+**meko.biz** (formerly "תומכים בצפון - קונים נכון"): a free Hebrew, RTL directory of local
+businesses. Today all businesses and towns are in northern Israel; regions are planned.
+Brand name/tagline live in [lib/site.ts](lib/site.ts); logo set in `public/brand/meko/`, built by
+`node scripts/brand/build-logo.mjs` from `brand/meko-logo-options/1-pin-storefront.png`
+(GPT Image 2.6 in Kolbo). `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts` = site/app icons.
+Everything runs on Cloudflare:
 a Next.js app on **Workers** (via `@opennextjs/cloudflare`), data in **D1** (`zafon-biz`,
 binding `DB`). Live at https://zafon-biz.sgolan20.workers.dev. Firebase is no longer used.
 

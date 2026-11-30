@@ -50,7 +50,7 @@ export function CoverFallback({ name }: { name: string }) {
 
 export function BusinessCard({ business, isFavorite, onToggleFavorite }: BusinessCardProps) {
   const waNumber = business.whatsapp || business.phone;
-  const waMessage = `שלום! ראיתי את ${business.name} באתר "תומכים בצפון - קונים נכון" ואשמח ליצור קשר.`;
+  const waMessage = `שלום! ראיתי את ${business.name} באתר meko.biz ואשמח ליצור קשר.`;
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[20px] border border-[#eae3d5] bg-card shadow-[0_1px_2px_rgba(16,35,26,0.04)] transition-all hover:shadow-[0_16px_40px_rgba(16,35,26,0.12)] hover:-translate-y-0.5">

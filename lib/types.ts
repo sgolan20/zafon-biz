@@ -1,5 +1,5 @@
 /**
- * Core types for the תומכים בצפון business directory.
+ * Core types for the meko.biz business directory.
  *
  * These types are shared between client and server (build-time) code.
  * Dates are ISO strings (as stored in D1).

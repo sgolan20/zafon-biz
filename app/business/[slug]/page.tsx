@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${business.name} - ${business.town}`,
     description,
     openGraph: {
-      title: `${business.name} | תומכים בצפון`,
+      title: `${business.name} | meko.biz`,
       description,
       type: "website",
     },
@@ -56,7 +56,7 @@ export default async function BusinessPage({ params }: PageProps) {
   );
   const more = shuffleWithSeed(sameCategory, getTodayIsraelSeed()).slice(0, 3);
 
-  const waMessage = `שלום! ראיתי את ${business.name} באתר "תומכים בצפון - קונים נכון" ואשמח ליצור קשר.`;
+  const waMessage = `שלום! ראיתי את ${business.name} באתר meko.biz ואשמח ליצור קשר.`;
   const wazeQuery = [business.address, business.town].filter(Boolean).join(", ");
 
   const jsonLd = {

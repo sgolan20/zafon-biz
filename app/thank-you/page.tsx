@@ -49,8 +49,8 @@ export default async function ThankYouPage({
         <Heart className="h-8 w-8 mx-auto mb-3" fill="currentColor" />
         <h2 className="text-xl font-bold mb-2">תודה שאתם איתנו</h2>
         <p className="text-primary-foreground/90">
-          פרויקט "תומכים בצפון - קונים נכון" מתקיים בזכות בעלי עסקים כמוכם, שלא ויתרו על
-          הצפון. ביחד נחזק את הכלכלה המקומית.
+          meko.biz קיים בזכות בעלי עסקים כמוכם. ביחד נחזק את הכלכלה המקומית, ונעזור לאנשים
+          למצוא עסקים טובים קרוב לבית.
         </p>
       </div>
 

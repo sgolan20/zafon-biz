@@ -10,8 +10,8 @@ export function SiteFooter() {
             <Logo full />
           </Link>
           <p className="text-[15px] leading-relaxed">
-            מיזם קהילתי ללא מטרות רווח, שמחבר בין תושבי הארץ לעסקים הקטנים של הגליל העליון,
-            הגולן ויישובי קו העימות.
+            אינדקס חינמי של עסקים ובעלי מקצוע מקומיים. היום: הגליל העליון, הגולן ויישובי קו
+            העימות.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container-page py-6 border-t border-white/10 flex flex-wrap justify-between gap-2 text-[13px] text-[#9aa59e]">
-        <span>© {new Date().getFullYear()} תומכים בצפון - קונים נכון</span>
+        <span>© {new Date().getFullYear()} meko.biz</span>
         <span>נבנה באהבה בקריית שמונה</span>
       </div>
     </footer>

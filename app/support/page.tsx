@@ -5,7 +5,7 @@ import { Heart, ArrowLeft, ExternalLink, Sparkles, MapPin } from "lucide-react";
 export const metadata: Metadata = {
   title: "תמיכה במיזם",
   description:
-    "תומכים בצפון - קונים נכון. פרויקט קהילתי עצמאי. עזרו לנו להחזיק את האתר באוויר ולהמשיך לתמוך בעסקי הצפון.",
+    "meko.biz. פרויקט עצמאי. עזרו לנו להחזיק את האתר באוויר ולהמשיך לתמוך בעסקי הצפון.",
 };
 
 const DONATE_URL = "https://mrng.to/srgVQ0p8ss";

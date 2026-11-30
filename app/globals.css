@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand palette - תומכים בצפון · "שעת זהב בגליל" */
+  /* Brand palette - meko.biz · "שעת זהב בגליל" */
   --background: #f7f4ee;   /* נייר חם */
   --foreground: #10231a;   /* דיו ירוק-שחור */
   --card: #ffffff;

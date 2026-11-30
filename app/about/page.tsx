@@ -6,7 +6,7 @@ import { Heart, MapPin, Users, Sparkles, ArrowLeft, Mail, Camera } from "lucide-
 export const metadata: Metadata = {
   title: "אודות הפרויקט",
   description:
-    "תומכים בצפון - קונים נכון. פרויקט קהילתי לתמיכה בעסקי קריית שמונה, אצבע הגליל ויישובי קו העימות שנפגעו מהמלחמה.",
+    "meko.biz - אינדקס חינמי של עסקים מקומיים. התחיל כיוזמה לתמיכה בעסקי קריית שמונה, אצבע הגליל ויישובי קו העימות שנפגעו מהמלחמה.",
 };
 
 export default function AboutPage() {
@@ -19,13 +19,13 @@ export default function AboutPage() {
         </div>
 
         <h1 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight mb-6">
-          תומכים בצפון
+          meko.biz
           <br />
-          <span className="text-primary">קונים נכון</span>
+          <span className="text-primary">עסקים מקומיים, במקום אחד</span>
         </h1>
 
         <p className="text-xl text-muted-foreground leading-relaxed">
-          הפרויקט הזה הוא יוזמה קהילתית - אינדקס פתוח, חינמי, של עסקים מאזורי הצפון
+          meko.biz התחיל כיוזמה קהילתית - אינדקס פתוח וחינמי של עסקים מאזורי הצפון
           שנפגעו כלכלית מהמלחמה.
         </p>
       </div>

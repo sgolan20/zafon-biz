@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>meko.biz · לוגו</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: Heebo, sans-serif; background: #F7F4EE; color: #10231A; }
+  .wrap { width: 1200px; margin: 0 auto; padding: 40px; box-sizing: border-box; }
+  h2 { font-size: 15px; letter-spacing: .02em; color: #6b7a71; margin: 32px 0 12px; font-weight: 700; }
+  .row { display: flex; gap: 20px; align-items: stretch; }
+  .card { border-radius: 20px; padding: 32px; display: flex; align-items: center; justify-content: center; flex: 1; }
+  .paper { background: #F7F4EE; border: 1px solid #eae3d5; }
+  .white { background: #fff; border: 1px solid #eae3d5; }
+  .ink { background: #10231A; }
+  .green { background: #1F4A37; }
+  .header { background: #10231A; border-radius: 16px; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+  .header nav { color: #fff; display: flex; gap: 24px; font-size: 15px; align-items: center; }
+  .btn { background: #E9A93B; color: #10231A; font-weight: 700; border-radius: 12px; padding: 10px 16px; }
+  .icons { display: flex; gap: 28px; align-items: flex-end; }
+  .icons figure { margin: 0; text-align: center; font-size: 12px; color: #6b7a71; }
+  .phone { width: 300px; background: #222; border-radius: 36px; padding: 28px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .phone div { text-align: center; color: #fff; font-size: 11px; }
+  .phone img, .phone span { width: 54px; height: 54px; border-radius: 13px; display: block; margin: 0 auto 6px; }
+  .phone span { background: #3a3a3a; }
+  .tab { background: #dee1e6; border-radius: 10px 10px 0 0; padding: 8px 14px; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; width: 220px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>לוגו מלא, רקע בהיר</h2>
+  <div class="row">
+    <div class="card white"><img src="../public/brand/meko/logo-light.png" height="96"></div>
+    <div class="card paper"><img src="../public/brand/meko/logo-light.png" height="96"></div>
+  </div>
+
+  <h2>לוגו מלא, רקע כהה</h2>
+  <div class="row">
+    <div class="card ink"><img src="../public/brand/meko/logo-dark.png" height="96"></div>
+    <div class="card green"><img src="../public/brand/meko/logo-dark.png" height="96"></div>
+  </div>
+
+  <h2>בתפריט העליון של האתר</h2>
+  <div class="header">
+    <img src="../public/brand/meko/logo-dark.png" height="40">
+    <nav><span>עסקים</span><span>אודות</span><span>האזור שלי</span><span class="btn">הוסיפו עסק</span></nav>
+  </div>
+
+  <h2>אייקון</h2>
+  <div class="row">
+    <div class="card white icons">
+      <figure><img src="../public/brand/meko/app-icon-512.png" width="128"><figcaption>אפליקציה</figcaption></figure>
+      <figure><img src="../public/brand/meko/app-icon-192.png" width="64"><figcaption>64</figcaption></figure>
+      <figure><img src="../public/brand/meko/mark-light.png" height="64"><figcaption>סימן</figcaption></figure>
+      <figure><img src="../public/brand/meko/mark-dark.png" height="64" style="background:#10231A;border-radius:10px;padding:6px"><figcaption>סימן כהה</figcaption></figure>
+      <figure><img src="../public/brand/meko/favicon-32.png" width="32"><figcaption>32</figcaption></figure>
+      <figure><img src="../public/brand/meko/favicon-32.png" width="16"><figcaption>16</figcaption></figure>
+    </div>
+    <div class="card paper" style="flex-direction:column;gap:16px">
+      <div class="tab"><img src="../public/brand/meko/favicon-32.png" width="16"> meko.biz · עסקים מהאזור</div>
+      <div class="phone">
+        <div><span></span>מפות</div><div><span></span>וואטסאפ</div><div><img src="../public/brand/meko/app-icon-192.png">meko</div><div><span></span>מצלמה</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

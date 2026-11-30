@@ -48,6 +48,8 @@ service-account*.json
 /.playwright-mcp/
 *.png
 !public/**/*.png
+!app/*.png
+!brand/**/*.png
 
 # vercel
 .vercel
